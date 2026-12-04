@@ -1,0 +1,6 @@
+Downloading BrandonFors/Plant-Diseases-PlantVillage-Dataset...
+Generating train split:   0%|          | 0/43456 [00:00<?, ? examples/s]Generating train split:  15%|█▌        | 6600/43456 [00:00<00:00, 54580.60 examples/s]Generating train split:  32%|███▏      | 13900/43456 [00:00<00:00, 64062.52 examples/s]Generating train split:  50%|█████     | 21828/43456 [00:00<00:00, 67674.56 examples/s]Generating train split:  68%|██████▊   | 29528/43456 [00:00<00:00, 70900.14 examples/s]Generating train split:  85%|████████▌ | 37128/43456 [00:00<00:00, 68236.59 examples/s]Generating train split: 100%|██████████| 43456/43456 [00:00<00:00, 67908.56 examples/s]
+Generating test split:   0%|          | 0/10849 [00:00<?, ? examples/s]Generating test split:  86%|████████▌ | 9300/10849 [00:00<00:00, 92145.92 examples/s]Generating test split: 100%|██████████| 10849/10849 [00:00<00:00, 93050.28 examples/s]
+Total raw: 43456 | Exact dups removed: 13 | dHash dups removed: 2 | Sterile: 43441
+Saved sterile dataset to data/plantvillage
+Minority class: potato___healthy (85) | Majority: orange___haunglongbing__citrus_greening (3084) | IR=36.28x

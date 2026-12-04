@@ -1,0 +1,28 @@
+project:
+  name: "class-aware-edge-vision"
+  seed: 42
+
+dataset:
+  name: "plantvillage"
+  root: "data/plantvillage"
+  minority_class: "potato___healthy"
+  img_size: 224
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+models:
+  cnn: ["mobilenetv2", "efficientnet_b0"]
+  num_classes: 38
+
+calibration:
+  methods: ["minmax", "percentile", "cw_mse"]
+  percentile: 99.9
+  num_calib_samples: 304
+  batch_size: 16
+
+pruning:
+  methods: ["taylor", "minimax_taylor"]
+  sparsities: [0.3, 0.5]
+  finetune_epochs: 10
+  finetune_lr: 5.0e-5
