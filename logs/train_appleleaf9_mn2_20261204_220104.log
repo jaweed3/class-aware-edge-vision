@@ -1,0 +1,6 @@
+2026/12/04 22:02:52 INFO mlflow.tracking.fluent: Experiment with name 'fp32_baseline_appleleaf9' does not exist. Creating a new experiment.
+[appleleaf9 | mobilenetv2] Epoch 05/20 | loss=0.0751 | val_acc=0.9652 | val_macro_f1=0.9447 | val_grey_spot_rec=0.9800
+[appleleaf9 | mobilenetv2] Epoch 10/20 | loss=0.0248 | val_acc=0.9790 | val_macro_f1=0.9684 | val_grey_spot_rec=0.9400
+[appleleaf9 | mobilenetv2] Epoch 15/20 | loss=0.0075 | val_acc=0.9790 | val_macro_f1=0.9671 | val_grey_spot_rec=0.9400
+[appleleaf9 | mobilenetv2] Epoch 20/20 | loss=0.0032 | val_acc=0.9819 | val_macro_f1=0.9720 | val_grey_spot_rec=0.9400
+[appleleaf9 | mobilenetv2] TEST: acc=0.9781, macro_f1=0.9585, grey_spot_rec=0.8400

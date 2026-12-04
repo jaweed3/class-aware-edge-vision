@@ -6,7 +6,14 @@ from typing import Any
 import numpy as np
 import onnxruntime as ort
 import torch
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.metrics import (
+    accuracy_score,
+    balanced_accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    matthews_corrcoef,
+)
 from torch.utils.data import DataLoader
 
 
@@ -16,7 +23,7 @@ def compute_class_aware_metrics(
     classes: list[str],
     minority_class: str = "ncd",
 ) -> dict[str, Any]:
-    """Compute overall accuracy, macro-F1, and per-class recall/F1."""
+    """Compute imbalanced classification metrics: Macro-F1, Balanced Acc, G-Mean, MCC, Worst-Class & Minority Recall."""
     report = classification_report(
         y_true,
         y_pred,
@@ -27,10 +34,16 @@ def compute_class_aware_metrics(
     )
     per_class_recall = {c: float(report[c]["recall"]) for c in classes}
     per_class_f1 = {c: float(report[c]["f1-score"]) for c in classes}
+    recalls = np.array(list(per_class_recall.values()), dtype=np.float64)
+    gmean = float(np.prod(np.clip(recalls, 1e-12, 1.0)) ** (1.0 / len(recalls))) if (recalls > 0).all() else 0.0
 
     return {
         "accuracy": float(accuracy_score(y_true, y_pred)),
+        "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
         "macro_f1": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
+        "mcc": float(matthews_corrcoef(y_true, y_pred)),
+        "gmean": gmean,
+        "worst_class_recall": float(recalls.min()),
         "minority_class": minority_class,
         "minority_recall": per_class_recall[minority_class],
         "minority_f1": per_class_f1[minority_class],

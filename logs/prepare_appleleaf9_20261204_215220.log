@@ -1,0 +1,5 @@
+Downloading Project-AgML/appleleaf9_disease_classification...
+Generating train split:   0%|          | 0/14582 [00:00<?, ? examples/s]Generating train split:   8%|▊         | 1231/14582 [00:00<00:02, 5515.19 examples/s]Generating train split:  25%|██▌       | 3693/14582 [00:00<00:01, 7824.87 examples/s]Generating train split:  42%|████▏     | 6092/14582 [00:00<00:00, 10036.67 examples/s]Generating train split:  59%|█████▊    | 8554/14582 [00:00<00:00, 11092.03 examples/s]Generating train split:  75%|███████▌  | 10953/14582 [00:01<00:00, 12126.31 examples/s]Generating train split:  92%|█████████▏| 13415/14582 [00:01<00:00, 13785.73 examples/s]Generating train split: 100%|██████████| 14582/14582 [00:01<00:00, 12313.32 examples/s]
+Total raw: 14582 | Exact dups removed: 34 | dHash dups removed: 549 | Sterile: 13999
+Saved sterile dataset to data/appleleaf9
+Minority class: grey_spot (234) | Majority: scab (3769) | IR=16.11x

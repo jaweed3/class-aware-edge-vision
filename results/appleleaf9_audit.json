@@ -1,0 +1,59 @@
+{
+  "hf_id": "Project-AgML/appleleaf9_disease_classification",
+  "name": "appleleaf9",
+  "raw_total": 14582,
+  "exact_dups_removed": 34,
+  "dhash_dups_removed": 549,
+  "sterile_total": 13999,
+  "num_classes": 9,
+  "classes": [
+    "alternaria_leaf_spot",
+    "brown_spot",
+    "frogeye_leaf_spot",
+    "grey_spot",
+    "health",
+    "mosaic",
+    "powdery_mildew",
+    "rust",
+    "scab"
+  ],
+  "minority_class": "grey_spot",
+  "majority_class": "scab",
+  "imbalance_ratio": 16.11,
+  "splits": {
+    "train": {
+      "alternaria_leaf_spot": 292,
+      "brown_spot": 267,
+      "frogeye_leaf_spot": 2227,
+      "grey_spot": 234,
+      "health": 361,
+      "mosaic": 260,
+      "powdery_mildew": 829,
+      "rust": 1560,
+      "scab": 3769
+    },
+    "val": {
+      "alternaria_leaf_spot": 63,
+      "brown_spot": 58,
+      "frogeye_leaf_spot": 477,
+      "grey_spot": 50,
+      "health": 77,
+      "mosaic": 55,
+      "powdery_mildew": 177,
+      "rust": 335,
+      "scab": 808
+    },
+    "test": {
+      "alternaria_leaf_spot": 62,
+      "brown_spot": 57,
+      "frogeye_leaf_spot": 477,
+      "grey_spot": 50,
+      "health": 78,
+      "mosaic": 56,
+      "powdery_mildew": 178,
+      "rust": 334,
+      "scab": 808
+    }
+  },
+  "seed": 42
+}
