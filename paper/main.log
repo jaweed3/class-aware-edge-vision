@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 06:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 06:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -445,13 +445,13 @@ LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <11.82813> not available
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.25> not available
 (Font)              Font shape `OT1/txr/bx/n' tried instead on input line 40.
 LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
-(Font)              scaled to size 8.78625pt on input line 49.
+(Font)              scaled to size 8.78625pt on input line 45.
 LaTeX Font Info:    Font shape `OT1/txss/b/n' will be
-(Font)              scaled to size 8.78625pt on input line 49.
+(Font)              scaled to size 8.78625pt on input line 45.
 LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
-(Font)              scaled to size 7.43452pt on input line 49.
+(Font)              scaled to size 7.43452pt on input line 45.
 LaTeX Font Info:    Trying to load font information for TS1+txr on input line 4
-9.
+5.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/ts1txr.fd
 File: ts1txr.fd 2000/12/15 v3.1
@@ -460,44 +460,43 @@ onts/enc/dvips/base/8r.enc}
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 75--75
+Underfull \hbox (badness 10000) in paragraph at lines 86--86
 []\OT1/txr/bx/n/9.25 Fase 1: Cal-i-bra-tion and Prun-ing Di-ag-nos-tic
  []
 
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <7.82584> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 79.
-LaTeX Font Info:    Calculating math sizes for size <7.82584> on input line 79.
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 90.
+LaTeX Font Info:    Calculating math sizes for size <7.82584> on input line 90.
 
-
-Underfull \hbox (badness 6063) in paragraph at lines 116--117
+[2]
+Underfull \hbox (badness 6063) in paragraph at lines 127--128
 \OT1/txr/m/n/9.25 0.00% worst-class re-call, whereas \OT1/txtt/m/n/9.25 taylor 
 + cw[]mse
  []
 
-[2]
-<figures/fase4_pareto_rpi5.png, id=24, 867.24pt x 361.35pt>
+<figures/fase4_pareto_rpi5.png, id=23, 867.24pt x 361.35pt>
 File: figures/fase4_pareto_rpi5.png Graphic file (type png)
 <use figures/fase4_pareto_rpi5.png>
-Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 179.
+Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 190.
 
 (pdftex.def)             Requested size: 240.1189pt x 100.04698pt.
-<figures/cm_appleleaf9_eb0_s30.png, id=26, 794.97pt x 325.215pt>
+<figures/cm_appleleaf9_eb0_s30.png, id=25, 794.97pt x 325.215pt>
 File: figures/cm_appleleaf9_eb0_s30.png Graphic file (type png)
 <use figures/cm_appleleaf9_eb0_s30.png>
 Package pdftex.def Info: figures/cm_appleleaf9_eb0_s30.png  used on input line 
-185.
+196.
 (pdftex.def)             Requested size: 462.75908pt x 189.31459pt.
-<figures/gradcam_poultry_ncd.png, id=27, 867.24pt x 650.43pt>
+<figures/gradcam_poultry_ncd.png, id=26, 867.24pt x 650.43pt>
 File: figures/gradcam_poultry_ncd.png Graphic file (type png)
 <use figures/gradcam_poultry_ncd.png>
-Package pdftex.def Info: figures/gradcam_poultry_ncd.png  used on input line 19
-1.
+Package pdftex.def Info: figures/gradcam_poultry_ncd.png  used on input line 20
+2.
 (pdftex.def)             Requested size: 442.64246pt x 331.98288pt.
- (./main.bbl [3 <./figures/fase4_pareto_rpi5.png>])
+(./main.bbl [3 <./figures/fase4_pareto_rpi5.png>])
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.24873> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 206.
- [4 <./figures/cm_appleleaf9_eb0_s30.png>] [5 <./figures/gradcam_poultry_ncd.pn
-g>] (./main.aux)
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 217.
+ [4] [5 <./figures/cm_appleleaf9_eb0_s30.png>] [6 <./figures/gradcam_poultry_nc
+d.png>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -505,12 +504,12 @@ L3 programming layer <2026-01-19>
  ) 
 Here is how much of TeX's memory you used:
  4946 strings out of 469515
- 71899 string characters out of 5470806
- 505087 words of memory out of 5000000
+ 71901 string characters out of 5470806
+ 506835 words of memory out of 5000000
  33459 multiletter control sequences out of 15000+600000
  722361 words of font info for 264 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 59i,10n,67p,1784b,314s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 59i,10n,67p,1784b,408s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/share/texmf
 -dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texmf-dist/fonts/type1/pu
 blic/txfonts/rtxi.pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/rtxmi.p
@@ -523,10 +522,10 @@ rw/helvetic/uhvb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.p
 fb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texmf
 -dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/t
 imes/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (5 pages, 6308106 bytes).
+Output written on main.pdf (6 pages, 6311239 bytes).
 PDF statistics:
- 108 PDF objects out of 1000 (max. 8388607)
- 62 compressed objects within 1 object stream
+ 111 PDF objects out of 1000 (max. 8388607)
+ 64 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  16 words of extra memory for PDF output out of 10000 (max. 10000000)
 

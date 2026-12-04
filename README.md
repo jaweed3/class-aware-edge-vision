@@ -1,5 +1,8 @@
 # Class-Aware Edge Vision
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24849000.svg)](https://doi.org/10.5281/zenodo.24849000)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+
 **Class-Aware Compression Pipeline (Pruning + Calibration) for Imbalanced Agricultural Edge Vision**
 
 ## Overview
