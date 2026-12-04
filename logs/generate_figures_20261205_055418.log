@@ -1,0 +1,6 @@
+Saved reports/figures/gradcam_poultry_ncd.png
+Saved reports/figures/gradcam_appleleaf9_grey_spot.png
+Saved reports/figures/cm_poultry_eb0_s30.png
+Saved reports/figures/cm_appleleaf9_eb0_s30.png
+2026/12/05 05:54:32 INFO mlflow.tracking.fluent: Experiment with name 'paper_figures_gradcam' does not exist. Creating a new experiment.
+All figures logged to MLflow!
