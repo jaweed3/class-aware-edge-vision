@@ -1,0 +1,5 @@
+[appleleaf9 | efficientnet_b0] Epoch 05/20 | loss=0.0562 | val_acc=0.9776 | val_macro_f1=0.9626 | val_grey_spot_rec=0.8400
+[appleleaf9 | efficientnet_b0] Epoch 10/20 | loss=0.0190 | val_acc=0.9786 | val_macro_f1=0.9699 | val_grey_spot_rec=0.8600
+[appleleaf9 | efficientnet_b0] Epoch 15/20 | loss=0.0065 | val_acc=0.9833 | val_macro_f1=0.9757 | val_grey_spot_rec=0.9200
+[appleleaf9 | efficientnet_b0] Epoch 20/20 | loss=0.0045 | val_acc=0.9862 | val_macro_f1=0.9790 | val_grey_spot_rec=0.9400
+[appleleaf9 | efficientnet_b0] TEST: acc=0.9829, macro_f1=0.9618, grey_spot_rec=0.9200
