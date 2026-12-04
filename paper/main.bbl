@@ -1,0 +1,83 @@
+\begin{thebibliography}{10}
+
+\bibitem{mohanty2016using}
+Mohanty, S.~P., Hughes, D.~P. and Salath{\'e}, M.: Using Deep Learning for
+  Image-Based Plant Disease Detection, {\em Frontiers in Plant Science},
+  Vol.~7 (2016).
+
+\bibitem{yang2022appleleaf9}
+Yang, Q., Duan, S. and Wang, L.: Efficient Identification of Apple Leaf
+  Diseases in the Wild Using Convolutional Neural Networks, {\em Agronomy},
+  Vol.~12, No.~11, p.\ 2784 (online), \doi{10.3390/agronomy12112784} (2022).
+
+\bibitem{machuve2022poultry}
+Machuve, D., Nwankwo, E., Mduma, N. and Mbelwa, J.: Poultry diseases
+  diagnostics models using deep learning, {\em Frontiers in Artificial
+  Intelligence},  Vol.~5 (2022).
+
+\bibitem{sandler2018mobilenetv2}
+Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. and Chen, L.-C.: MobileNetV2:
+  Inverted Residuals and Linear Bottlenecks, {\em Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)} (2018).
+
+\bibitem{tan2019efficientnet}
+Tan, M. and Le, Q.~V.: EfficientNet: Rethinking Model Scaling for Convolutional
+  Neural Networks, {\em Proceedings of the 36th International Conference on
+  Machine Learning (ICML)} (2019).
+
+\bibitem{mehta2022mobilevit}
+Mehta, S. and Rastegari, M.: MobileViT: Light-weight, General-purpose, and
+  Mobile-friendly Vision Transformer, {\em International Conference on Learning
+  Representations (ICLR)} (2022).
+
+\bibitem{fang2023depgraph}
+Fang, G., Ma, X., Song, M., Mi, M.~B. and Wang, X.: DepGraph: Towards Any
+  Structural Pruning, {\em Proceedings of the IEEE/CVF Conference on Computer
+  Vision and Pattern Recognition (CVPR)} (2023).
+
+\bibitem{nagel2021white}
+Nagel, M., Fournarakis, M., Amjad, R.~A., Bondarenko, Y., van Baalen, M. and
+  Blankevoort, T.: A White Paper on Neural Network Quantization, {\em arXiv
+  preprint arXiv:2106.08295} (2021).
+
+\bibitem{wu2020integer}
+Wu, H., Judd, P., Zhang, X., Isaev, M. and Micikevicius, P.: Integer
+  Quantization for Deep Learning Inference: Principles and Empirical
+  Evaluation, {\em arXiv preprint arXiv:2004.09602} (2020).
+
+\bibitem{hooker2020compressed}
+Hooker, S., Courville, A., Clark, G., Dauphin, Y. and Frome, A.: What Do
+  Compressed Deep Neural Networks Forget?, {\em arXiv preprint
+  arXiv:1911.05248} (2020).
+
+\bibitem{tran2022pruning}
+Tran, C., Fioretto, F., Kim, J.-E. and Naidu, R.: Pruning Has a Disparate
+  Impact on Model Accuracy, {\em Advances in Neural Information Processing
+  Systems (NeurIPS)} (2022).
+
+\bibitem{sheng2018quantization}
+Sheng, T., Feng, C., Zhuo, S., Zhang, X., Shen, L. and Aleksic, M.: A
+  Quantization-Friendly Separable Convolution for MobileNets, {\em arXiv
+  preprint arXiv:1803.08607} (2018).
+
+\bibitem{cui2019class}
+Cui, Y., Jia, M., Lin, T.-Y., Song, Y. and Belongie, S.: Class-Balanced Loss
+  Based on Effective Number of Samples, {\em Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)} (2019).
+
+\bibitem{brodersen2010balanced}
+Brodersen, K.~H., Ong, C.~S., Stephan, K.~E. and Buhmann, J.~M.: The Balanced
+  Accuracy and Its Posterior Distribution, {\em 20th International Conference
+  on Pattern Recognition (ICPR)} (2010).
+
+\bibitem{chicco2020advantages}
+Chicco, D. and Jurman, G.: The advantages of the Matthews correlation
+  coefficient (MCC) over F1 score and accuracy in binary classification
+  evaluation, {\em BMC Genomics},  Vol.~21, No.~1 (2020).
+
+\bibitem{molchanov2019importance}
+Molchanov, P., Mallya, A., Tyree, S., Frosio, I. and Kautz, J.: Importance
+  Estimation for Neural Network Pruning, {\em Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR)} (2019).
+
+\end{thebibliography}
