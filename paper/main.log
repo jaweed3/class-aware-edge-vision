@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 06:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 06:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -460,56 +460,75 @@ onts/enc/dvips/base/8r.enc}
 
 
 ]
+[2]
 Underfull \hbox (badness 10000) in paragraph at lines 86--86
-[]\OT1/txr/bx/n/9.25 Fase 1: Cal-i-bra-tion and Prun-ing Di-ag-nos-tic
+[]\OT1/txr/bx/n/9.25 Phase 1: Cal-i-bra-tion and Prun-ing Di-ag-nos-tic
  []
 
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <7.82584> not available
 (Font)              Font shape `OT1/txr/bx/n' tried instead on input line 90.
 LaTeX Font Info:    Calculating math sizes for size <7.82584> on input line 90.
 
-[2]
-Underfull \hbox (badness 6063) in paragraph at lines 127--128
-\OT1/txr/m/n/9.25 0.00% worst-class re-call, whereas \OT1/txtt/m/n/9.25 taylor 
-+ cw[]mse
+
+Underfull \hbox (badness 10000) in paragraph at lines 90--90
+[][] \OT1/txr/m/n/7.82584 Phase 1 PTQ cal-i-bra-tion di-ag-nos-tic on un-pruned
+
  []
 
-<figures/fase4_pareto_rpi5.png, id=23, 867.24pt x 361.35pt>
+
+Underfull \hbox (badness 5119) in paragraph at lines 131--132
+\OT1/txr/m/n/9.25 (with pruned FP32 ref-er-ence met-rics for seed 42: on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
+[]\OT1/txtt/b/n/9.25 minimax[]taylor \OT1/txr/bx/n/9.25 vs. \OT1/txtt/b/n/9.25 
+taylor \OT1/txr/bx/n/9.25 across $\OML/txmi/m/it/9.25 K$\OT1/txr/bx/n/9.25 : \O
+T1/txr/m/n/9.25 On 4-
+ []
+
+
+Underfull \hbox (badness 7685) in paragraph at lines 134--135
+\OT1/txr/m/n/9.25 class \OT1/txtt/m/n/9.25 poultry[]sterile \OT1/txr/m/n/9.25 M
+o-bileNetV2 ($\OML/txmi/m/it/9.25 s \OT1/txr/m/n/9.25 = 0\OML/txmi/m/it/9.25 :\
+OT1/txr/m/n/9.25 5$),
+ []
+
+
+Underfull \hbox (badness 6284) in paragraph at lines 134--135
+\OT1/txtt/m/n/9.25 minimax[]taylor + cw[]pct \OT1/txr/m/n/9.25 achieves the hig
+h-est mi-
+ []
+
+<figures/fase4_pareto_rpi5.png, id=23, 831.105pt x 332.442pt>
 File: figures/fase4_pareto_rpi5.png Graphic file (type png)
 <use figures/fase4_pareto_rpi5.png>
-Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 190.
+Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 225.
 
-(pdftex.def)             Requested size: 240.1189pt x 100.04698pt.
+(pdftex.def)             Requested size: 240.1189pt x 96.04555pt.
 <figures/cm_appleleaf9_eb0_s30.png, id=25, 794.97pt x 325.215pt>
 File: figures/cm_appleleaf9_eb0_s30.png Graphic file (type png)
 <use figures/cm_appleleaf9_eb0_s30.png>
 Package pdftex.def Info: figures/cm_appleleaf9_eb0_s30.png  used on input line 
-196.
+231.
 (pdftex.def)             Requested size: 462.75908pt x 189.31459pt.
-<figures/gradcam_poultry_ncd.png, id=26, 867.24pt x 650.43pt>
-File: figures/gradcam_poultry_ncd.png Graphic file (type png)
-<use figures/gradcam_poultry_ncd.png>
-Package pdftex.def Info: figures/gradcam_poultry_ncd.png  used on input line 20
-2.
-(pdftex.def)             Requested size: 442.64246pt x 331.98288pt.
-(./main.bbl [3 <./figures/fase4_pareto_rpi5.png>])
+[3] (./main.bbl [4 <./figures/fase4_pareto_rpi5.png>])
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.24873> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 217.
- [4] [5 <./figures/cm_appleleaf9_eb0_s30.png>] [6 <./figures/gradcam_poultry_nc
-d.png>] (./main.aux)
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 246.
+ [5] [6 <./figures/cm_appleleaf9_eb0_s30.png>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4946 strings out of 469515
- 71901 string characters out of 5470806
- 506835 words of memory out of 5000000
- 33459 multiletter control sequences out of 15000+600000
- 722361 words of font info for 264 fonts, out of 8000000 for 9000
+ 4936 strings out of 469515
+ 71630 string characters out of 5470806
+ 522402 words of memory out of 5000000
+ 33452 multiletter control sequences out of 15000+600000
+ 719907 words of font info for 261 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 59i,10n,67p,1784b,408s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 59i,10n,67p,2157b,412s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/share/texmf
 -dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texmf-dist/fonts/type1/pu
 blic/txfonts/rtxi.pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/rtxmi.p
@@ -522,10 +541,10 @@ rw/helvetic/uhvb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.p
 fb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texmf
 -dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/t
 imes/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 6311239 bytes).
+Output written on main.pdf (6 pages, 514332 bytes).
 PDF statistics:
- 111 PDF objects out of 1000 (max. 8388607)
+ 109 PDF objects out of 1000 (max. 8388607)
  64 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 16 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 11 words of extra memory for PDF output out of 10000 (max. 10000000)
 

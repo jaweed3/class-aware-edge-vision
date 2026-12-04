@@ -10,9 +10,6 @@
 \citation{wu2020integer}
 \citation{hooker2020compressed}
 \citation{tran2022pruning}
-\citation{sheng2018quantization}
-\citation{wu2020integer}
-\citation{cui2019class}
 \citation{brodersen2010balanced}
 \citation{chicco2020advantages}
 \citation{mohanty2016using}
@@ -48,22 +45,25 @@
 \@writefile{toc}{\contentsline {section}{\numberline {3}\hskip 1em{Methodology}}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}{Problem Formulation}}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}{Stage 1: DepGraph Minimax-Taylor Structured Pruning}}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}{Stage 2: Class-Weighted Percentile INT8 Calibration (\texttt  {cw\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}mse})}}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}{Stage 2: Class-Weighted Percentile Calibration (\texttt  {cw\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}pct})}}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}{Experimental Setup}}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}\hskip 1em{Results}}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}{Fase 1: Calibration and Pruning Diagnostic (\texttt  {poultry\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}sterile})}}{2}{}\protected@file@percent }
+\newlabel{tab:phase1_calib}{{1}{3}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}\hskip 1em{Results}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}{Phase 1: Calibration and Pruning Diagnostic (\texttt  {poultry\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}sterile})}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}{Phase 2 \& 3: Multi-Dataset and Multi-Seed Evaluation}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}{Calibration Component Ablation}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}{Phase 4: Raspberry Pi 5 Edge Profiling}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}{Discussion and Limitations}}{3}{}\protected@file@percent }
 \bibstyle{ipsjunsrt-e}
 \bibdata{references}
 \bibcite{mohanty2016using}{1}
 \bibcite{yang2022appleleaf9}{2}
 \bibcite{machuve2022poultry}{3}
-\newlabel{tab:fase1_calib}{{1}{3}{}{table.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}{Fase 2 \& 3: Multi-Dataset and Multi-Seed Evaluation}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}{Fase 4: Raspberry Pi 5 Edge Profiling}}{3}{}\protected@file@percent }
-\newlabel{fig:pareto}{{1}{3}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}{Discussion and Limitations}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}\hskip 1em{Conclusion}}{3}{}\protected@file@percent }
 \bibcite{sandler2018mobilenetv2}{4}
+\newlabel{tab:phase1_prune}{{2}{4}{}{table.2}{}}
+\newlabel{tab:phase3}{{3}{4}{}{table.3}{}}
+\newlabel{fig:pareto}{{1}{4}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}\hskip 1em{Conclusion}}{4}{}\protected@file@percent }
 \bibcite{tan2019efficientnet}{5}
 \bibcite{mehta2022mobilevit}{6}
 \bibcite{fang2023depgraph}{7}
@@ -71,15 +71,13 @@
 \bibcite{wu2020integer}{9}
 \bibcite{hooker2020compressed}{10}
 \bibcite{tran2022pruning}{11}
-\bibcite{sheng2018quantization}{12}
-\bibcite{cui2019class}{13}
-\bibcite{brodersen2010balanced}{14}
-\bibcite{chicco2020advantages}{15}
-\bibcite{molchanov2019importance}{16}
-\newlabel{tab:fase1_prune}{{2}{4}{}{table.2}{}}
-\newlabel{tab:fase3}{{3}{4}{}{table.3}{}}
-\newlabel{tab:rpi5}{{4}{5}{}{table.4}{}}
-\newlabel{fig:cm}{{2}{5}{}{figure.2}{}}
-\newlabel{fig:gradcam}{{3}{6}{}{figure.3}{}}
+\bibcite{brodersen2010balanced}{12}
+\bibcite{chicco2020advantages}{13}
+\bibcite{molchanov2019importance}{14}
+\bibcite{sheng2018quantization}{15}
+\bibcite{cui2019class}{16}
+\newlabel{tab:calib_ablate}{{4}{5}{}{table.4}{}}
+\newlabel{tab:rpi5}{{5}{5}{}{table.5}{}}
+\newlabel{fig:cm}{{2}{6}{}{figure.2}{}}
 \newlabel{ipsj@lastpage}{{}{6}}
 \gdef \@abspage@last{6}
