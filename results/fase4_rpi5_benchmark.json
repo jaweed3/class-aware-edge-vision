@@ -1,0 +1,794 @@
+{
+  "timestamp": "2026-12-05T06:04:17.050326",
+  "host": "techronity",
+  "arch": "aarch64",
+  "governor": "performance",
+  "onnxruntime": "1.29.0",
+  "warmup": 15,
+  "runs": 100,
+  "results": [
+    {
+      "model": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8",
+      "file": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8.onnx",
+      "size_mb": 3.08,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 21.952,
+          "median_ms": 21.952,
+          "p95_ms": 22.022,
+          "fps": 45.55,
+          "peak_rss_mb": 93.09
+        },
+        "4": {
+          "mean_ms": 15.859,
+          "median_ms": 11.094,
+          "p95_ms": 24.281,
+          "fps": 63.06,
+          "peak_rss_mb": 94.38
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_fp32",
+      "file": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_fp32.onnx",
+      "size_mb": 9.541,
+      "fusion": {
+        "total_nodes": 165,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 56,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 43.216,
+          "median_ms": 43.171,
+          "p95_ms": 43.356,
+          "fps": 23.14,
+          "peak_rss_mb": 104.72
+        },
+        "4": {
+          "mean_ms": 24.603,
+          "median_ms": 18.456,
+          "p95_ms": 34.753,
+          "fps": 40.65,
+          "peak_rss_mb": 106.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8",
+      "file": "appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8.onnx",
+      "size_mb": 3.08,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 21.865,
+          "median_ms": 21.826,
+          "p95_ms": 22.153,
+          "fps": 45.73,
+          "peak_rss_mb": 106.22
+        },
+        "4": {
+          "mean_ms": 18.455,
+          "median_ms": 21.339,
+          "p95_ms": 25.208,
+          "fps": 54.19,
+          "peak_rss_mb": 106.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_efficientnet_b0_taylor_s30_seed42_cw_mse_int8",
+      "file": "appleleaf9_efficientnet_b0_taylor_s30_seed42_cw_mse_int8.onnx",
+      "size_mb": 3.071,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 23.053,
+          "median_ms": 23.021,
+          "p95_ms": 23.182,
+          "fps": 43.38,
+          "peak_rss_mb": 106.72
+        },
+        "4": {
+          "mean_ms": 16.519,
+          "median_ms": 12.021,
+          "p95_ms": 24.729,
+          "fps": 60.54,
+          "peak_rss_mb": 107.72
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_efficientnet_b0_taylor_s30_seed42_fp32",
+      "file": "appleleaf9_efficientnet_b0_taylor_s30_seed42_fp32.onnx",
+      "size_mb": 9.473,
+      "fusion": {
+        "total_nodes": 165,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 56,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 46.8,
+          "median_ms": 46.728,
+          "p95_ms": 47.188,
+          "fps": 21.37,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 26.447,
+          "median_ms": 21.591,
+          "p95_ms": 35.791,
+          "fps": 37.81,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_efficientnet_b0_taylor_s30_seed42_minmax_int8",
+      "file": "appleleaf9_efficientnet_b0_taylor_s30_seed42_minmax_int8.onnx",
+      "size_mb": 3.071,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 23.057,
+          "median_ms": 23.031,
+          "p95_ms": 23.207,
+          "fps": 43.37,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 17.098,
+          "median_ms": 12.117,
+          "p95_ms": 28.987,
+          "fps": 58.49,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8",
+      "file": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8.onnx",
+      "size_mb": 0.885,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 8.789,
+          "median_ms": 8.772,
+          "p95_ms": 8.884,
+          "fps": 113.77,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 4.938,
+          "median_ms": 3.54,
+          "p95_ms": 6.646,
+          "fps": 202.53,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_fp32",
+      "file": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_fp32.onnx",
+      "size_mb": 2.611,
+      "fusion": {
+        "total_nodes": 55,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 7,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 11.776,
+          "median_ms": 11.755,
+          "p95_ms": 11.864,
+          "fps": 84.92,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 7.08,
+          "median_ms": 5.347,
+          "p95_ms": 9.625,
+          "fps": 141.24,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8",
+      "file": "appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8.onnx",
+      "size_mb": 0.885,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 8.803,
+          "median_ms": 8.787,
+          "p95_ms": 8.904,
+          "fps": 113.6,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 4.67,
+          "median_ms": 3.537,
+          "p95_ms": 6.636,
+          "fps": 214.14,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_taylor_s50_seed42_cw_mse_int8",
+      "file": "appleleaf9_mobilenetv2_taylor_s50_seed42_cw_mse_int8.onnx",
+      "size_mb": 0.924,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 9.46,
+          "median_ms": 9.445,
+          "p95_ms": 9.517,
+          "fps": 105.71,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 6.274,
+          "median_ms": 7.063,
+          "p95_ms": 8.469,
+          "fps": 159.38,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_taylor_s50_seed42_fp32",
+      "file": "appleleaf9_mobilenetv2_taylor_s50_seed42_fp32.onnx",
+      "size_mb": 2.759,
+      "fusion": {
+        "total_nodes": 55,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 7,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 12.875,
+          "median_ms": 12.852,
+          "p95_ms": 12.99,
+          "fps": 77.67,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 8.439,
+          "median_ms": 10.252,
+          "p95_ms": 11.17,
+          "fps": 118.5,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "appleleaf9_mobilenetv2_taylor_s50_seed42_minmax_int8",
+      "file": "appleleaf9_mobilenetv2_taylor_s50_seed42_minmax_int8.onnx",
+      "size_mb": 0.924,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 9.454,
+          "median_ms": 9.446,
+          "p95_ms": 9.513,
+          "fps": 105.77,
+          "peak_rss_mb": 110.22
+        },
+        "4": {
+          "mean_ms": 5.092,
+          "median_ms": 3.962,
+          "p95_ms": 7.146,
+          "fps": 196.39,
+          "peak_rss_mb": 110.22
+        }
+      }
+    },
+    {
+      "model": "efficientnet_b0_fp32",
+      "file": "efficientnet_b0_fp32.onnx",
+      "size_mb": 15.298,
+      "fusion": {
+        "total_nodes": 165,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 56,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 69.489,
+          "median_ms": 69.408,
+          "p95_ms": 69.93,
+          "fps": 14.39,
+          "peak_rss_mb": 123.83
+        },
+        "4": {
+          "mean_ms": 41.278,
+          "median_ms": 34.848,
+          "p95_ms": 53.558,
+          "fps": 24.23,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "efficientnet_b0_int8_cw_mse_fase2",
+      "file": "efficientnet_b0_int8_cw_mse_fase2.onnx",
+      "size_mb": 4.665,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 27.346,
+          "median_ms": 27.319,
+          "p95_ms": 27.524,
+          "fps": 36.57,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 20.358,
+          "median_ms": 17.435,
+          "p95_ms": 27.616,
+          "fps": 49.12,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "mobilenetv2_fp32",
+      "file": "mobilenetv2_fp32.onnx",
+      "size_mb": 8.477,
+      "fusion": {
+        "total_nodes": 55,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 7,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 32.967,
+          "median_ms": 32.932,
+          "p95_ms": 33.112,
+          "fps": 30.33,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 19.859,
+          "median_ms": 19.557,
+          "p95_ms": 24.887,
+          "fps": 50.36,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8",
+      "file": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8.onnx",
+      "size_mb": 3.027,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 21.301,
+          "median_ms": 21.286,
+          "p95_ms": 21.408,
+          "fps": 46.95,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 15.377,
+          "median_ms": 11.222,
+          "p95_ms": 23.005,
+          "fps": 65.03,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_fp32",
+      "file": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_fp32.onnx",
+      "size_mb": 9.321,
+      "fusion": {
+        "total_nodes": 165,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 56,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 41.962,
+          "median_ms": 41.928,
+          "p95_ms": 42.198,
+          "fps": 23.83,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 24.477,
+          "median_ms": 19.676,
+          "p95_ms": 31.797,
+          "fps": 40.86,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8",
+      "file": "poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8.onnx",
+      "size_mb": 3.027,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 21.299,
+          "median_ms": 21.282,
+          "p95_ms": 21.35,
+          "fps": 46.95,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 16.549,
+          "median_ms": 13.105,
+          "p95_ms": 23.39,
+          "fps": 60.43,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_cw_mse_int8",
+      "file": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_cw_mse_int8.onnx",
+      "size_mb": 3.059,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 23.382,
+          "median_ms": 23.358,
+          "p95_ms": 23.489,
+          "fps": 42.77,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 17.708,
+          "median_ms": 13.201,
+          "p95_ms": 24.893,
+          "fps": 56.47,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_fp32",
+      "file": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_fp32.onnx",
+      "size_mb": 9.405,
+      "fusion": {
+        "total_nodes": 165,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 56,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 46.792,
+          "median_ms": 46.765,
+          "p95_ms": 47.009,
+          "fps": 21.37,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 27.166,
+          "median_ms": 19.952,
+          "p95_ms": 35.417,
+          "fps": 36.81,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_minmax_int8",
+      "file": "poultry_sterile_efficientnet_b0_taylor_s30_seed42_minmax_int8.onnx",
+      "size_mb": 3.059,
+      "fusion": {
+        "total_nodes": 243,
+        "QLinearConv": 81,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 23.39,
+          "median_ms": 23.362,
+          "p95_ms": 23.593,
+          "fps": 42.75,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 17.94,
+          "median_ms": 14.274,
+          "p95_ms": 25.726,
+          "fps": 55.74,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8",
+      "file": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8.onnx",
+      "size_mb": 0.891,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 8.732,
+          "median_ms": 8.712,
+          "p95_ms": 8.798,
+          "fps": 114.52,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 4.631,
+          "median_ms": 3.624,
+          "p95_ms": 6.617,
+          "fps": 215.95,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_fp32",
+      "file": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_fp32.onnx",
+      "size_mb": 2.627,
+      "fusion": {
+        "total_nodes": 55,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 7,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 12.13,
+          "median_ms": 12.105,
+          "p95_ms": 12.253,
+          "fps": 82.44,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 7.485,
+          "median_ms": 6.449,
+          "p95_ms": 9.858,
+          "fps": 133.61,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8",
+      "file": "poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8.onnx",
+      "size_mb": 0.891,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 8.727,
+          "median_ms": 8.712,
+          "p95_ms": 8.819,
+          "fps": 114.59,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 4.553,
+          "median_ms": 3.632,
+          "p95_ms": 6.623,
+          "fps": 219.62,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_taylor_s50_seed42_cw_mse_int8",
+      "file": "poultry_sterile_mobilenetv2_taylor_s50_seed42_cw_mse_int8.onnx",
+      "size_mb": 0.931,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 9.621,
+          "median_ms": 9.602,
+          "p95_ms": 9.719,
+          "fps": 103.94,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 5.456,
+          "median_ms": 3.982,
+          "p95_ms": 7.279,
+          "fps": 183.27,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_taylor_s50_seed42_fp32",
+      "file": "poultry_sterile_mobilenetv2_taylor_s50_seed42_fp32.onnx",
+      "size_mb": 2.776,
+      "fusion": {
+        "total_nodes": 55,
+        "QLinearConv": 0,
+        "ConvInteger": 0,
+        "Conv": 7,
+        "QuantizeLinear": 0,
+        "DequantizeLinear": 0
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 12.921,
+          "median_ms": 12.893,
+          "p95_ms": 13.028,
+          "fps": 77.39,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 7.621,
+          "median_ms": 5.582,
+          "p95_ms": 10.699,
+          "fps": 131.22,
+          "peak_rss_mb": 125.86
+        }
+      }
+    },
+    {
+      "model": "poultry_sterile_mobilenetv2_taylor_s50_seed42_minmax_int8",
+      "file": "poultry_sterile_mobilenetv2_taylor_s50_seed42_minmax_int8.onnx",
+      "size_mb": 0.931,
+      "fusion": {
+        "total_nodes": 69,
+        "QLinearConv": 52,
+        "ConvInteger": 0,
+        "Conv": 0,
+        "QuantizeLinear": 1,
+        "DequantizeLinear": 1
+      },
+      "threads": {
+        "1": {
+          "mean_ms": 9.62,
+          "median_ms": 9.602,
+          "p95_ms": 9.657,
+          "fps": 103.95,
+          "peak_rss_mb": 125.86
+        },
+        "4": {
+          "mean_ms": 5.178,
+          "median_ms": 3.83,
+          "p95_ms": 7.234,
+          "fps": 193.12,
+          "peak_rss_mb": 125.86
+        }
+      }
+    }
+  ]
+}

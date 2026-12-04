@@ -1,0 +1,85 @@
+Host=techronity (aarch64) | Governor=performance | ORT=1.29.0 | Models=27
+[0;93m2026-12-05 06:02:01.743747561 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8 | 1T] mean= 21.95ms (p95= 22.02ms) | FPS= 45.55 | QLinearConv=81
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8 | 4T] mean= 15.86ms (p95= 24.28ms) | FPS= 63.06 | QLinearConv=81
+[0;93m2026-12-05 06:02:07.107252841 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_fp32 | 1T] mean= 43.22ms (p95= 43.36ms) | FPS= 23.14 | QLinearConv=0
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_fp32 | 4T] mean= 24.60ms (p95= 34.75ms) | FPS= 40.65 | QLinearConv=0
+[0;93m2026-12-05 06:02:15.655380380 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8 | 1T] mean= 21.86ms (p95= 22.15ms) | FPS= 45.73 | QLinearConv=81
+  [appleleaf9_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8 | 4T] mean= 18.45ms (p95= 25.21ms) | FPS= 54.19 | QLinearConv=81
+[0;93m2026-12-05 06:02:21.219377764 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_cw_mse_int8 | 1T] mean= 23.05ms (p95= 23.18ms) | FPS= 43.38 | QLinearConv=81
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_cw_mse_int8 | 4T] mean= 16.52ms (p95= 24.73ms) | FPS= 60.54 | QLinearConv=81
+[0;93m2026-12-05 06:02:26.759285941 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_fp32       | 1T] mean= 46.80ms (p95= 47.19ms) | FPS= 21.37 | QLinearConv=0
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_fp32       | 4T] mean= 26.45ms (p95= 35.79ms) | FPS= 37.81 | QLinearConv=0
+[0;93m2026-12-05 06:02:35.929011430 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_minmax_int8 | 1T] mean= 23.06ms (p95= 23.21ms) | FPS= 43.37 | QLinearConv=81
+  [appleleaf9_efficientnet_b0_taylor_s30_seed42_minmax_int8 | 4T] mean= 17.10ms (p95= 28.99ms) | FPS= 58.49 | QLinearConv=81
+[0;93m2026-12-05 06:02:41.383759201 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8 | 1T] mean=  8.79ms (p95=  8.88ms) | FPS=113.77 | QLinearConv=52
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8 | 4T] mean=  4.94ms (p95=  6.65ms) | FPS=202.53 | QLinearConv=52
+[0;93m2026-12-05 06:02:43.586933431 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_fp32   | 1T] mean= 11.78ms (p95= 11.86ms) | FPS= 84.92 | QLinearConv=0
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_fp32   | 4T] mean=  7.08ms (p95=  9.62ms) | FPS=141.24 | QLinearConv=0
+[0;93m2026-12-05 06:02:46.344496888 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8 | 1T] mean=  8.80ms (p95=  8.90ms) | FPS=113.60 | QLinearConv=52
+  [appleleaf9_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8 | 4T] mean=  4.67ms (p95=  6.64ms) | FPS=214.14 | QLinearConv=52
+[0;93m2026-12-05 06:02:48.523552646 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_cw_mse_int8    | 1T] mean=  9.46ms (p95=  9.52ms) | FPS=105.71 | QLinearConv=52
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_cw_mse_int8    | 4T] mean=  6.27ms (p95=  8.47ms) | FPS=159.38 | QLinearConv=52
+[0;93m2026-12-05 06:02:50.937501661 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_fp32           | 1T] mean= 12.88ms (p95= 12.99ms) | FPS= 77.67 | QLinearConv=0
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_fp32           | 4T] mean=  8.44ms (p95= 11.17ms) | FPS=118.50 | QLinearConv=0
+[0;93m2026-12-05 06:02:53.948258445 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_minmax_int8    | 1T] mean=  9.45ms (p95=  9.51ms) | FPS=105.77 | QLinearConv=52
+  [appleleaf9_mobilenetv2_taylor_s50_seed42_minmax_int8    | 4T] mean=  5.09ms (p95=  7.15ms) | FPS=196.39 | QLinearConv=52
+[0;93m2026-12-05 06:02:56.417914133 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [efficientnet_b0_fp32                                    | 1T] mean= 69.49ms (p95= 69.93ms) | FPS= 14.39 | QLinearConv=0
+  [efficientnet_b0_fp32                                    | 4T] mean= 41.28ms (p95= 53.56ms) | FPS= 24.23 | QLinearConv=0
+[0;93m2026-12-05 06:03:09.906591878 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [efficientnet_b0_int8_cw_mse_fase2                       | 1T] mean= 27.35ms (p95= 27.52ms) | FPS= 36.57 | QLinearConv=81
+  [efficientnet_b0_int8_cw_mse_fase2                       | 4T] mean= 20.36ms (p95= 27.62ms) | FPS= 49.12 | QLinearConv=81
+[0;93m2026-12-05 06:03:16.272403353 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [mobilenetv2_fp32                                        | 1T] mean= 32.97ms (p95= 33.11ms) | FPS= 30.33 | QLinearConv=0
+  [mobilenetv2_fp32                                        | 4T] mean= 19.86ms (p95= 24.89ms) | FPS= 50.36 | QLinearConv=0
+[0;93m2026-12-05 06:03:23.035578701 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8 | 1T] mean= 21.30ms (p95= 21.41ms) | FPS= 46.95 | QLinearConv=81
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_cw_mse_int8 | 4T] mean= 15.38ms (p95= 23.00ms) | FPS= 65.03 | QLinearConv=81
+[0;93m2026-12-05 06:03:28.157269865 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_fp32 | 1T] mean= 41.96ms (p95= 42.20ms) | FPS= 23.83 | QLinearConv=0
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_fp32 | 4T] mean= 24.48ms (p95= 31.80ms) | FPS= 40.86 | QLinearConv=0
+[0;93m2026-12-05 06:03:36.462240395 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8 | 1T] mean= 21.30ms (p95= 21.35ms) | FPS= 46.95 | QLinearConv=81
+  [poultry_sterile_efficientnet_b0_minimax_taylor_s30_seed42_minmax_int8 | 4T] mean= 16.55ms (p95= 23.39ms) | FPS= 60.43 | QLinearConv=81
+[0;93m2026-12-05 06:03:41.767599351 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_cw_mse_int8 | 1T] mean= 23.38ms (p95= 23.49ms) | FPS= 42.77 | QLinearConv=81
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_cw_mse_int8 | 4T] mean= 17.71ms (p95= 24.89ms) | FPS= 56.47 | QLinearConv=81
+[0;93m2026-12-05 06:03:47.419247877 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_fp32  | 1T] mean= 46.79ms (p95= 47.01ms) | FPS= 21.37 | QLinearConv=0
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_fp32  | 4T] mean= 27.17ms (p95= 35.42ms) | FPS= 36.81 | QLinearConv=0
+[0;93m2026-12-05 06:03:56.657207147 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_minmax_int8 | 1T] mean= 23.39ms (p95= 23.59ms) | FPS= 42.75 | QLinearConv=81
+  [poultry_sterile_efficientnet_b0_taylor_s30_seed42_minmax_int8 | 4T] mean= 17.94ms (p95= 25.73ms) | FPS= 55.74 | QLinearConv=81
+[0;93m2026-12-05 06:04:02.246328124 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8 | 1T] mean=  8.73ms (p95=  8.80ms) | FPS=114.52 | QLinearConv=52
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_cw_mse_int8 | 4T] mean=  4.63ms (p95=  6.62ms) | FPS=215.95 | QLinearConv=52
+[0;93m2026-12-05 06:04:04.407322044 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_fp32 | 1T] mean= 12.13ms (p95= 12.25ms) | FPS= 82.44 | QLinearConv=0
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_fp32 | 4T] mean=  7.49ms (p95=  9.86ms) | FPS=133.61 | QLinearConv=0
+[0;93m2026-12-05 06:04:07.234026602 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8 | 1T] mean=  8.73ms (p95=  8.82ms) | FPS=114.59 | QLinearConv=52
+  [poultry_sterile_mobilenetv2_minimax_taylor_s50_seed42_minmax_int8 | 4T] mean=  4.55ms (p95=  6.62ms) | FPS=219.62 | QLinearConv=52
+[0;93m2026-12-05 06:04:09.398790011 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_cw_mse_int8 | 1T] mean=  9.62ms (p95=  9.72ms) | FPS=103.94 | QLinearConv=52
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_cw_mse_int8 | 4T] mean=  5.46ms (p95=  7.28ms) | FPS=183.27 | QLinearConv=52
+[0;93m2026-12-05 06:04:11.782469855 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_fp32      | 1T] mean= 12.92ms (p95= 13.03ms) | FPS= 77.39 | QLinearConv=0
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_fp32      | 4T] mean=  7.62ms (p95= 10.70ms) | FPS=131.22 | QLinearConv=0
+[0;93m2026-12-05 06:04:14.767103321 [W:onnxruntime:, inference_session.cc:2813 Initialize] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.[m
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_minmax_int8 | 1T] mean=  9.62ms (p95=  9.66ms) | FPS=103.95 | QLinearConv=52
+  [poultry_sterile_mobilenetv2_taylor_s50_seed42_minmax_int8 | 4T] mean=  5.18ms (p95=  7.23ms) | FPS=193.12 | QLinearConv=52
+
+Saved JSON: results/fase4_rpi5_benchmark.json
+Saved MD: reports/fase4_rpi5_benchmark_2026-12-05_06-04-17.md

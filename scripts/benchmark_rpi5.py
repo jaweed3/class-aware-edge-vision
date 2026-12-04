@@ -93,11 +93,16 @@ def main() -> None:
     parser.add_argument("--threads", nargs="+", type=int, default=[1, 4])
     parser.add_argument("--warmup", type=int, default=15)
     parser.add_argument("--runs", type=int, default=100)
+    parser.add_argument("--exclude", nargs="*", default=[])
+    parser.add_argument("--cooldown", type=float, default=0.5)
     parser.add_argument("--out-json", default="results/fase4_rpi5_benchmark.json")
     parser.add_argument("--out-md", default=None)
     args = parser.parse_args()
 
-    onnx_files = sorted(Path(args.onnx_dir).glob("*.onnx"))
+    onnx_files = sorted(
+        f for f in Path(args.onnx_dir).glob("*.onnx")
+        if not any(ex in f.stem for ex in args.exclude)
+    )
     if not onnx_files:
         raise FileNotFoundError(f"No .onnx files found in {args.onnx_dir}")
 
@@ -142,6 +147,8 @@ def main() -> None:
             f"{t4.get('peak_rss_mb', '-')} MB",
         ])
         results.append(row_entry)
+        if args.cooldown > 0:
+            time.sleep(args.cooldown)
 
     out_json = Path(args.out_json)
     out_json.parent.mkdir(parents=True, exist_ok=True)
