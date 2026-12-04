@@ -1,0 +1,5 @@
+2026/12/04 23:00:00 INFO mlflow.tracking.fluent: Experiment with name 'fp32_baseline_plantvillage' does not exist. Creating a new experiment.
+[plantvillage | mobilenetv2] Epoch 05/12 | loss=0.0206 | val_acc=0.9914 | val_macro_f1=0.9882 | val_potato___healthy_rec=0.9474
+[plantvillage | mobilenetv2] Epoch 10/12 | loss=0.0015 | val_acc=0.9974 | val_macro_f1=0.9959 | val_potato___healthy_rec=1.0000
+[plantvillage | mobilenetv2] Epoch 12/12 | loss=0.0009 | val_acc=0.9975 | val_macro_f1=0.9965 | val_potato___healthy_rec=1.0000
+[plantvillage | mobilenetv2] TEST: acc=0.9971, macro_f1=0.9952, potato___healthy_rec=1.0000

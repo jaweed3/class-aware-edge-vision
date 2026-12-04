@@ -99,6 +99,8 @@ def main() -> None:
     parser.add_argument("--seeds", nargs="+", type=int, default=[42])
     parser.add_argument("--gamma", type=float, default=1.0)
     parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--calib-per-class", type=int, default=16)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
@@ -130,7 +132,7 @@ def main() -> None:
 
         for seed in args.seeds:
             set_seed(seed)
-            train_loader = DataLoader(ds["train"], batch_size=32, shuffle=True, num_workers=0, pin_memory=True)
+            train_loader = DataLoader(ds["train"], batch_size=args.batch_size, shuffle=True, num_workers=0, pin_memory=True)
             calib_loader = make_calibration_loader(
                 ds["train_eval"], num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0
             )
@@ -169,7 +171,7 @@ def main() -> None:
                         else:
                             quantize_class_weighted_static(
                                 fp32_onnx, int8_onnx, ds["train_eval"], counts,
-                                gamma=args.gamma, samples_per_class=16, batch_size=8, per_channel=True, seed=seed
+                                gamma=args.gamma, samples_per_class=args.calib_per_class, batch_size=8, per_channel=True, seed=seed
                             )
                         int8_m = evaluate_onnx_model(int8_onnx, test_loader, classes, minority)
                         size_mb = round(int8_onnx.stat().st_size / (1024 * 1024), 3)
