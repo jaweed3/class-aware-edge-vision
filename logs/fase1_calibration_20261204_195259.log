@@ -1,0 +1,87 @@
+
+=== mobilenetv2 FP32 === acc=0.9792 | macro_f1=0.9757 | ncd_rec=0.9433
+  [random   | minmax      ] acc=0.9792 | macro_f1=0.9771 | ncd_rec=0.9574 (+0.0142) | 2.484 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 101
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [random   | entropy     ] acc=0.9792 | macro_f1=0.9771 | ncd_rec=0.9574 (+0.0142) | 2.484 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 101
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [random   | percentile  ] acc=0.9757 | macro_f1=0.9712 | ncd_rec=0.9645 (+0.0213) | 2.484 MB
+  [balanced | minmax      ] acc=0.9792 | macro_f1=0.9772 | ncd_rec=0.9716 (+0.0284) | 2.484 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 101
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [balanced | entropy     ] acc=0.9792 | macro_f1=0.9772 | ncd_rec=0.9716 (+0.0284) | 2.484 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 101
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [balanced | percentile  ] acc=0.9769 | macro_f1=0.9722 | ncd_rec=0.9645 (+0.0213) | 2.484 MB
+
+=== efficientnet_b0 FP32 === acc=0.9855 | macro_f1=0.9822 | ncd_rec=0.9574
+  [random   | minmax      ] acc=0.9109 | macro_f1=0.8896 | ncd_rec=0.9645 (+0.0071) | 4.665 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [random   | entropy     ] acc=0.9109 | macro_f1=0.8896 | ncd_rec=0.9645 (+0.0071) | 4.665 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [random   | percentile  ] acc=0.9815 | macro_f1=0.9783 | ncd_rec=0.9504 (-0.0071) | 4.665 MB
+  [balanced | minmax      ] acc=0.9196 | macro_f1=0.9075 | ncd_rec=0.9291 (-0.0284) | 4.665 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [balanced | entropy     ] acc=0.9196 | macro_f1=0.9075 | ncd_rec=0.9291 (-0.0284) | 4.665 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [balanced | percentile  ] acc=0.9803 | macro_f1=0.9760 | ncd_rec=0.9433 (-0.0142) | 4.665 MB
+
+=== mobilevit_s FP32 === acc=0.9803 | macro_f1=0.9795 | ncd_rec=0.9645
+  [random   | minmax      ] acc=0.8796 | macro_f1=0.8637 | ncd_rec=0.7801 (-0.1844) | 5.553 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 417
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [random   | entropy     ] acc=0.8796 | macro_f1=0.8637 | ncd_rec=0.7801 (-0.1844) | 5.553 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 417
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [random   | percentile  ] acc=0.9769 | macro_f1=0.9746 | ncd_rec=0.9433 (-0.0213) | 5.553 MB
+  [balanced | minmax      ] acc=0.8235 | macro_f1=0.8218 | ncd_rec=0.7872 (-0.1773) | 5.553 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'entropy' algorithm ...
+Number of tensors : 417
+Number of histogram bins : 128 (The number may increase depends on the data it collects)
+Number of quantized bins : 128
+  [balanced | entropy     ] acc=0.8235 | macro_f1=0.8218 | ncd_rec=0.7872 (-0.1773) | 5.553 MB
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 417
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+  [balanced | percentile  ] acc=0.9751 | macro_f1=0.9733 | ncd_rec=0.9574 (-0.0071) | 5.553 MB
+
+Saved JSON: results/fase1_calibration.json
+Saved Report: reports/fase1_calibration_2026-12-04_19-53-06.md

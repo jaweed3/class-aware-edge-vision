@@ -1,0 +1,30 @@
+project:
+  name: "class-aware-edge-vision"
+  seed: 42
+
+dataset:
+  name: "poultry_sterile"
+  root: "data/poultry_sterile"
+  classes: ["cocci", "healthy", "ncd", "salmo"]
+  minority_class: "ncd"
+  img_size: 224
+  normalize:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+models:
+  cnn: ["mobilenetv2", "efficientnet_b0"]
+  vit: ["mobilevit_s"]
+  num_classes: 4
+
+calibration:
+  methods: ["minmax", "entropy", "percentile", "mse"]
+  percentile: 99.9
+  num_calib_samples: 128
+  batch_size: 32
+
+pruning:
+  methods: ["l1", "l2", "taylor", "minimax_taylor"]
+  sparsities: [0.3, 0.5]
+  finetune_epochs: 12
+  finetune_lr: 5.0e-5
