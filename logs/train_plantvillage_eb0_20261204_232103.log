@@ -1,0 +1,4 @@
+[plantvillage | efficientnet_b0] Epoch 05/12 | loss=0.0139 | val_acc=0.9916 | val_macro_f1=0.9885 | val_potato___healthy_rec=0.9474
+[plantvillage | efficientnet_b0] Epoch 10/12 | loss=0.0021 | val_acc=0.9986 | val_macro_f1=0.9977 | val_potato___healthy_rec=1.0000
+[plantvillage | efficientnet_b0] Epoch 12/12 | loss=0.0014 | val_acc=0.9983 | val_macro_f1=0.9972 | val_potato___healthy_rec=1.0000
+[plantvillage | efficientnet_b0] TEST: acc=0.9982, macro_f1=0.9968, potato___healthy_rec=1.0000
