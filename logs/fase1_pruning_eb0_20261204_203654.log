@@ -1,0 +1,11 @@
+/home/master_core_ti/class-aware-edge-vision/src/data/poultry.py:42: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  self.images[i] = torch.from_numpy(arr).permute(2, 0, 1)
+[efficientnet_b0 | s=0.3 | l1            ] params=2187939/4012672 (54.5%) | FP32 acc=0.9346 f1=0.9157 ncd_rec=0.8085 | INT8 acc=0.6204 f1=0.5765 ncd_rec=0.3617
+[efficientnet_b0 | s=0.3 | l2            ] params=2670230/4012672 (66.5%) | FP32 acc=0.9057 f1=0.8647 ncd_rec=0.6525 | INT8 acc=0.5341 f1=0.5092 ncd_rec=0.8440
+[efficientnet_b0 | s=0.3 | taylor        ] params=2461122/4012672 (61.3%) | FP32 acc=0.9797 f1=0.9762 ncd_rec=0.9574 | INT8 acc=0.8970 f1=0.8698 ncd_rec=0.7234
+[efficientnet_b0 | s=0.5 | l1            ] params=855182/4012672 (21.3%) | FP32 acc=0.9184 f1=0.8955 ncd_rec=0.8156 | INT8 acc=0.6858 f1=0.6465 ncd_rec=0.6879
+[efficientnet_b0 | s=0.5 | l2            ] params=1265625/4012672 (31.5%) | FP32 acc=0.8814 f1=0.8107 ncd_rec=0.4326 | INT8 acc=0.4682 f1=0.3526 ncd_rec=0.0496
+[efficientnet_b0 | s=0.5 | taylor        ] params=1189772/4012672 (29.7%) | FP32 acc=0.9450 f1=0.9285 ncd_rec=0.8652 | INT8 acc=0.8889 f1=0.8550 ncd_rec=0.6170
+
+Saved JSON: results/fase1_pruning_eb0.json
+Saved Report: reports/fase1_pruning_2026-12-04_20-42-35.md

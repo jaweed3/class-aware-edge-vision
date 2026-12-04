@@ -1,0 +1,11 @@
+/home/master_core_ti/class-aware-edge-vision/src/data/poultry.py:42: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  self.images[i] = torch.from_numpy(arr).permute(2, 0, 1)
+[mobilenetv2 | s=0.3 | l1            ] params=1505374/2228996 (67.5%) | FP32 acc=0.9589 f1=0.9501 ncd_rec=0.8723 | INT8 acc=0.9554 f1=0.9415 ncd_rec=0.8085
+[mobilenetv2 | s=0.3 | l2            ] params=1515052/2228996 (68.0%) | FP32 acc=0.9676 f1=0.9605 ncd_rec=0.9291 | INT8 acc=0.9578 f1=0.9464 ncd_rec=0.8865
+[mobilenetv2 | s=0.3 | taylor        ] params=1315199/2228996 (59.0%) | FP32 acc=0.9734 f1=0.9677 ncd_rec=0.9220 | INT8 acc=0.9693 f1=0.9612 ncd_rec=0.8723
+[mobilenetv2 | s=0.5 | l1            ] params=618900/2228996 (27.8%) | FP32 acc=0.9109 f1=0.8704 ncd_rec=0.6667 | INT8 acc=0.9022 f1=0.8585 ncd_rec=0.6454
+[mobilenetv2 | s=0.5 | l2            ] params=713406/2228996 (32.0%) | FP32 acc=0.9288 f1=0.9062 ncd_rec=0.7660 | INT8 acc=0.9080 f1=0.8622 ncd_rec=0.5319
+[mobilenetv2 | s=0.5 | taylor        ] params=718428/2228996 (32.2%) | FP32 acc=0.9450 f1=0.9300 ncd_rec=0.8298 | INT8 acc=0.9392 f1=0.9218 ncd_rec=0.7589
+
+Saved JSON: results/fase1_pruning_mn2.json
+Saved Report: reports/fase1_pruning_2026-12-04_20-22-39.md

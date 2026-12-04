@@ -86,9 +86,9 @@ def main() -> None:
     classes = ds["test"].classes
     minority = cfg["dataset"]["minority_class"]
 
-    train_loader = DataLoader(ds["train"], batch_size=32, shuffle=True, num_workers=2, pin_memory=True)
-    val_loader = DataLoader(ds["val"], batch_size=32, shuffle=False, num_workers=2, pin_memory=True)
-    test_loader = DataLoader(ds["test"], batch_size=32, shuffle=False, num_workers=2, pin_memory=True)
+    train_loader = DataLoader(ds["train"], batch_size=32, shuffle=True, num_workers=0, pin_memory=True)
+    val_loader = DataLoader(ds["val"], batch_size=32, shuffle=False, num_workers=0, pin_memory=True)
+    test_loader = DataLoader(ds["test"], batch_size=32, shuffle=False, num_workers=0, pin_memory=True)
     calib_loader = make_calibration_loader(
         ds["train_eval"],
         num_samples=64,
