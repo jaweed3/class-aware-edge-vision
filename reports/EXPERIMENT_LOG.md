@@ -11,3 +11,4 @@
 | `2026-12-04_21-25-43` | `fase2_ptq_only` | [fase2_ptq_only_2026-12-04_21-25-43.md](fase2_ptq_only_2026-12-04_21-25-43.md) |
 | `2026-12-04_21-29-15` | `fase2_ablation` | [fase2_ablation_2026-12-04_21-29-15.md](fase2_ablation_2026-12-04_21-29-15.md) |
 | `2026-12-04_21-35-00` | `fase2_ablation` | [fase2_ablation_2026-12-04_21-35-00.md](fase2_ablation_2026-12-04_21-35-00.md) |
+| `2026-12-04_22-27-09` | `fase3_appleleaf9_ablation` | [fase3_appleleaf9_2026-12-04_22-27-09.md](fase3_appleleaf9_2026-12-04_22-27-09.md) |
