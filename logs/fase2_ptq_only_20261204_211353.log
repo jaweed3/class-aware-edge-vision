@@ -1,0 +1,94 @@
+[efficientnet_b0 | minmax    ] acc=0.9109 | macro_f1=0.8896 | ncd_rec=0.9645 (+0.0071)
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+[efficientnet_b0 | percentile] acc=0.9815 | macro_f1=0.9783 | ncd_rec=0.9504 (-0.0071)
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+[efficientnet_b0 | cw_mse    ] acc=0.2749 | macro_f1=0.1348 | ncd_rec=0.1064 (-0.8511)
+/home/master_core_ti/class-aware-edge-vision/.venv/lib/python3.12/site-packages/timm/models/mobilevit.py:248: TracerWarning: Converting a tensor to a Python float might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  new_h, new_w = math.ceil(H / patch_h) * patch_h, math.ceil(W / patch_w) * patch_w
+/home/master_core_ti/class-aware-edge-vision/.venv/lib/python3.12/site-packages/timm/models/mobilevit.py:252: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if new_h != H or new_w != W:
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.norm.weight' with rank 1
+[mobilevit_s | minmax    ] acc=0.8796 | macro_f1=0.8637 | ncd_rec=0.7801 (-0.1844)
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 417
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.norm.weight' with rank 1
+[mobilevit_s | percentile] acc=0.9769 | macro_f1=0.9746 | ncd_rec=0.9433 (-0.0213)
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+Collecting tensor data and making histogram ...
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.2.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.transformer.3.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.3.1.norm.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.0.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.1.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm1.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.transformer.2.norm2.weight' with rank 1
+WARNING:root:Axis 1 is out-of-range for weight 'stages.4.1.norm.weight' with rank 1
+[mobilevit_s | cw_mse    ] acc=0.2917 | macro_f1=0.1129 | ncd_rec=0.0000 (-0.9645)
+
+Saved JSON: results/fase2_ptq_only.json
+Saved Report: reports/fase2_ptq_only_2026-12-04_21-13-58.md

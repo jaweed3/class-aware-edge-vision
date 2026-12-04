@@ -1,14 +1,15 @@
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import mlflow
 
 
 class ExperimentTracker:
-    """Unified MLflow + timestamped Markdown + log tracker for reproducible runs."""
+    """Unified MLflow + timestamped Markdown tracker with epoch-level curve logging."""
 
     def __init__(
         self,
@@ -24,6 +25,37 @@ class ExperimentTracker:
         mlflow.set_tracking_uri(tracking_uri)
         mlflow.set_experiment(experiment_name)
 
+    @contextmanager
+    def start_run(
+        self,
+        run_name: str,
+        params: dict[str, Any] | None = None,
+        tags: dict[str, str] | None = None,
+    ) -> Iterator[mlflow.ActiveRun]:
+        ts_name = f"{run_name}_{self.run_ts}"
+        with mlflow.start_run(run_name=ts_name) as run:
+            if params:
+                mlflow.log_params({k: str(v) for k, v in params.items()})
+            if tags:
+                mlflow.set_tags(tags)
+            mlflow.set_tag("run_timestamp", self.run_ts)
+            yield run
+
+    def log_step_metrics(self, metrics: dict[str, float], step: int) -> None:
+        mlflow.log_metrics({k: float(v) for k, v in metrics.items()}, step=step)
+
+    def log_final_metrics(
+        self,
+        metrics: dict[str, float],
+        artifacts: list[str | Path] | None = None,
+    ) -> None:
+        mlflow.log_metrics({k: float(v) for k, v in metrics.items()})
+        if artifacts:
+            for art in artifacts:
+                p = Path(art)
+                if p.exists():
+                    mlflow.log_artifact(str(p))
+
     def log_run(
         self,
         run_name: str,
@@ -32,18 +64,8 @@ class ExperimentTracker:
         artifacts: list[str | Path] | None = None,
         tags: dict[str, str] | None = None,
     ) -> str:
-        ts_name = f"{run_name}_{self.run_ts}"
-        with mlflow.start_run(run_name=ts_name) as run:
-            mlflow.log_params({k: str(v) for k, v in params.items()})
-            mlflow.log_metrics({k: float(v) for k, v in metrics.items()})
-            if tags:
-                mlflow.set_tags(tags)
-            mlflow.set_tag("run_timestamp", self.run_ts)
-            if artifacts:
-                for art in artifacts:
-                    p = Path(art)
-                    if p.exists():
-                        mlflow.log_artifact(str(p))
+        with self.start_run(run_name, params=params, tags=tags) as run:
+            self.log_final_metrics(metrics, artifacts=artifacts)
             return run.info.run_id
 
     def write_markdown_report(
@@ -70,7 +92,6 @@ class ExperimentTracker:
             lines.extend(["", "## Notes", *[f"- {n}" for n in notes]])
         out_path.write_text("\n".join(lines) + "\n")
 
-        # Also append summary pointer to cumulative EXPERIMENT_LOG.md
         index_path = self.reports_dir / "EXPERIMENT_LOG.md"
         if not index_path.exists():
             index_path.write_text("# Experiment Run Log\n\n| Timestamp | Experiment | Report |\n| --- | --- | --- |\n")

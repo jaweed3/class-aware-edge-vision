@@ -1,0 +1,23 @@
+/home/master_core_ti/class-aware-edge-vision/src/data/poultry.py:42: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  self.images[i] = torch.from_numpy(arr).permute(2, 0, 1)
+2026/12/04 21:07:05 INFO mlflow.tracking.fluent: Experiment with name 'fase2_ptq_only' does not exist. Creating a new experiment.
+[efficientnet_b0 | minmax    ] acc=0.9109 | macro_f1=0.8896 | ncd_rec=0.9645 (+0.0071)
+Collecting tensor data and making histogram ...
+Finding optimal threshold for each tensor using 'percentile' algorithm ...
+Number of tensors : 240
+Number of histogram bins : 2048
+Percentile : (0.09999999999999432,99.9)
+[efficientnet_b0 | percentile] acc=0.9815 | macro_f1=0.9783 | ncd_rec=0.9504 (-0.0071)
+Collecting tensor data and making histogram ...
+Traceback (most recent call last):
+  File "/home/master_core_ti/class-aware-edge-vision/scripts/run_fase2.py", line 237, in <module>
+    main()
+  File "/home/master_core_ti/class-aware-edge-vision/scripts/run_fase2.py", line 131, in main
+    quantize_class_weighted_static(
+  File "/home/master_core_ti/class-aware-edge-vision/src/compression/class_weighted_ptq.py", line 164, in quantize_class_weighted_static
+    overrides, calib_indices = compute_class_weighted_overrides(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/master_core_ti/class-aware-edge-vision/src/compression/class_weighted_ptq.py", line 91, in compute_class_weighted_overrides
+    hist, edges, t_min, t_max, _ = h_tuple
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 5, got 4)
