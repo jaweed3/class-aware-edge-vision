@@ -16,3 +16,4 @@
 | `2026-12-04_23-47-30` | `fase3_plantvillage_ablation` | [fase3_plantvillage_2026-12-04_23-47-30.md](fase3_plantvillage_2026-12-04_23-47-30.md) |
 | `2026-12-05_00-05-23` | `fase3_plantvillage_ablation` | [fase3_plantvillage_2026-12-05_00-05-23.md](fase3_plantvillage_2026-12-05_00-05-23.md) |
 | `2026-12-05_00-32-35` | `fase3_poultry_sterile_ablation` | [fase3_poultry_sterile_2026-12-05_00-32-35.md](fase3_poultry_sterile_2026-12-05_00-32-35.md) |
+| `2026-12-05_00-43-50` | `fase3_poultry_sterile_ablation` | [fase3_poultry_sterile_2026-12-05_00-43-50.md](fase3_poultry_sterile_2026-12-05_00-43-50.md) |
