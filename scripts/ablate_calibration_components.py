@@ -39,17 +39,30 @@ def quantize_variant(
         )
         return quantize_ort_static(fp32_onnx, int8_onnx, calib_loader, method="percentile", per_channel=True, percentile=99.9)
 
-    pre_onnx = int8_onnx.with_suffix(".pre.onnx")
-    quant_pre_process(str(fp32_onnx), str(pre_onnx))
-    sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
-    input_name = sess.get_inputs()[0].name
-    del sess
-
     rng = np.random.default_rng(seed)
     targets = np.array(dataset.targets)
     classes = dataset.classes
     total_n = sum(counts.values())
     n_classes = len(classes)
+
+    all_idx: list[int] = []
+    per_class_idx: dict[int, list[int]] = {}
+    for k in range(n_classes):
+        c_idx = np.where(targets == k)[0]
+        take = min(samples_per_class, len(c_idx))
+        chosen = rng.choice(c_idx, size=take, replace=False).tolist()
+        per_class_idx[k] = chosen
+        all_idx.extend(chosen)
+
+    if variant == "percentile_balanced":
+        bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
+        return quantize_ort_static(fp32_onnx, int8_onnx, bal_loader, method="percentile", per_channel=True, percentile=99.9)
+
+    pre_onnx = int8_onnx.with_suffix(".pre.onnx")
+    quant_pre_process(str(fp32_onnx), str(pre_onnx))
+    sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
+    input_name = sess.get_inputs()[0].name
+    del sess
 
     raw_weights = {
         k: (total_n / (n_classes * max(1, counts[cls]))) ** gamma
@@ -59,15 +72,9 @@ def quantize_variant(
     weights = {k: v / w_sum for k, v in raw_weights.items()}
 
     per_class_ranges: dict[int, dict[str, tuple[float, float]]] = {}
-    all_idx: list[int] = []
 
     for k in range(n_classes):
-        c_idx = np.where(targets == k)[0]
-        take = min(samples_per_class, len(c_idx))
-        chosen = rng.choice(c_idx, size=take, replace=False).tolist()
-        all_idx.extend(chosen)
-
-        loader_k = DataLoader(Subset(dataset, chosen), batch_size=8, shuffle=False, num_workers=0)
+        loader_k = DataLoader(Subset(dataset, per_class_idx[k]), batch_size=8, shuffle=False, num_workers=0)
         cal = create_calibrator(
             str(pre_onnx),
             None,
@@ -133,22 +140,20 @@ def quantize_variant(
 
 
 def resolve_fp32_onnx(ds_name: str, arch: str, sp: int, seed: int) -> Path | None:
-    if ds_name == "poultry_sterile" and seed == 42:
-        p = Path(f"results/onnx/{arch}_taylor_s{sp}_fp32.onnx")
-        if p.exists():
-            return p
     p = Path(f"results/onnx/{ds_name}_{arch}_taylor_s{sp}_seed{seed}_fp32.onnx")
     return p if p.exists() else None
 
 
 def main() -> None:
     configs = [
-        # ("poultry_sterile", "data/poultry_sterile", "ncd", "efficientnet_b0", 30, [42, 123, 2026]),
-        # ("poultry_sterile", "data/poultry_sterile", "ncd", "mobilenetv2", 50, [42, 123, 2026]),
+        ("poultry_sterile", "data/poultry_sterile", "ncd", "efficientnet_b0", 30, [42, 123, 2026]),
+        ("poultry_sterile", "data/poultry_sterile", "ncd", "mobilenetv2", 50, [42, 123, 2026]),
         ("appleleaf9", "data/appleleaf9", "grey_spot", "efficientnet_b0", 30, [42, 123, 2026]),
         ("appleleaf9", "data/appleleaf9", "grey_spot", "mobilenetv2", 50, [42, 123, 2026]),
+        ("plantvillage", "data/plantvillage", "potato___healthy", "efficientnet_b0", 30, [42]),
+        ("plantvillage", "data/plantvillage", "potato___healthy", "mobilenetv2", 50, [42]),
     ]
-    variants = ["percentile_plain", "cw_no_guard", "tail_guard_only"]
+    variants = ["percentile_plain", "percentile_balanced", "cw_no_guard", "tail_guard_only", "cw_pct"]
     tracker = ExperimentTracker("calibration_component_ablation")
     results: list[dict] = []
     grouped: dict[tuple, list[dict]] = defaultdict(list)
@@ -161,6 +166,7 @@ def main() -> None:
         classes = ds["test"].classes
         counts = class_counts(ds["train_eval"])
         test_loader = DataLoader(ds["test"], batch_size=32, shuffle=False, num_workers=0)
+        spc = 8 if ds_name == "plantvillage" else 16
 
         for seed in seeds:
             fp32_onnx = resolve_fp32_onnx(ds_name, arch, sp, seed)
@@ -169,7 +175,7 @@ def main() -> None:
                 continue
             for var in variants:
                 int8_onnx = Path(f"results/onnx/ablate_{ds_name}_{arch}_s{sp}_seed{seed}_{var}.onnx")
-                quantize_variant(fp32_onnx, int8_onnx, ds["train_eval"], counts, var, seed)
+                quantize_variant(fp32_onnx, int8_onnx, ds["train_eval"], counts, var, seed, samples_per_class=spc)
                 m = evaluate_onnx_model(int8_onnx, test_loader, classes, minority)
                 print(f"[{ds_name:15s} | {arch:15s} | s{sp} | seed={seed} | {var:16s}] acc={m['accuracy']:.4f} bal={m['balanced_accuracy']:.4f} mf1={m['macro_f1']:.4f} min_rec={m['minority_recall']:.4f} worst={m['worst_class_recall']:.4f}")
                 tracker.log_run(
