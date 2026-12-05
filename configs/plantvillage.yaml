@@ -16,13 +16,14 @@ models:
   num_classes: 38
 
 calibration:
-  methods: ["minmax", "percentile", "cw_mse"]
+  methods: ["minmax", "percentile", "cw_pct"]
   percentile: 99.9
   num_calib_samples: 304
+  samples_per_class: 8
   batch_size: 16
 
 pruning:
   methods: ["taylor", "minimax_taylor"]
   sparsities: [0.3, 0.5]
-  finetune_epochs: 10
+  finetune_epochs: 8
   finetune_lr: 5.0e-5

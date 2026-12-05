@@ -18,13 +18,14 @@ models:
   num_classes: 4
 
 calibration:
-  methods: ["minmax", "entropy", "percentile", "mse"]
+  methods: ["minmax", "entropy", "percentile", "cw_pct"]
   percentile: 99.9
   num_calib_samples: 128
-  batch_size: 32
+  samples_per_class: 16
+  batch_size: 16
 
 pruning:
   methods: ["l1", "l2", "taylor", "minimax_taylor"]
   sparsities: [0.3, 0.5]
-  finetune_epochs: 12
+  finetune_epochs: 15
   finetune_lr: 5.0e-5

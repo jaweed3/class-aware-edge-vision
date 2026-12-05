@@ -16,9 +16,10 @@ models:
   num_classes: 9
 
 calibration:
-  methods: ["minmax", "percentile", "cw_mse"]
+  methods: ["minmax", "percentile", "cw_pct"]
   percentile: 99.9
   num_calib_samples: 128
+  samples_per_class: 16
   batch_size: 16
 
 pruning:
