@@ -94,15 +94,8 @@ def quantize_variant_cached(
 
     if variant == "percentile_balanced":
         # PlantVillage (K=38): 3/class=114 images (divisible by batch_size=6) avoids ORT histogram OOM/inhomogeneous batch errors
-        if len(classes) > 20:
-            rng_pb = np.random.default_rng(seed)
-            pb_idx = []
-            for k in range(n_classes):
-                c_idx = np.where(targets == k)[0]
-                pb_idx.extend(rng_pb.choice(c_idx, size=min(3, len(c_idx)), replace=False).tolist())
-            bal_loader = DataLoader(Subset(dataset, pb_idx), batch_size=6, shuffle=False, num_workers=0)
-        else:
-            bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
+        bs = 6 if len(classes) > 20 else 8
+        bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=bs, shuffle=False, num_workers=0)
         return quantize_ort_static(fp32_onnx, int8_onnx, bal_loader, method="percentile", per_channel=True, percentile=99.9)
 
     sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
@@ -191,7 +184,7 @@ def main() -> None:
         counts = class_counts(ds["train_eval"])
         sorted_classes = sorted(classes, key=lambda c: counts[c])
         test_loader = DataLoader(ds["test"], batch_size=32, shuffle=False, num_workers=0)
-        spc = 8 if ds_name == "plantvillage" else 16
+        spc = 3 if ds_name == "plantvillage" else 16
 
         for seed in seeds:
             fp32_onnx = resolve_fp32_onnx(ds_name, arch, sp, seed)

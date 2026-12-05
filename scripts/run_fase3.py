@@ -100,11 +100,13 @@ def main() -> None:
     parser.add_argument("--gamma", type=float, default=1.0)
     parser.add_argument("--epochs", type=int, default=15)
     parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--calib-per-class", type=int, default=16)
+    parser.add_argument("--calib-per-class", type=int, default=None)
+    parser.add_argument("--prune-methods", nargs="+", default=["taylor", "minimax_taylor"])
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
+    calib_per_class = args.calib_per_class if args.calib_per_class is not None else int(cfg.get("calibration", {}).get("samples_per_class", 16))
     ds_name = cfg["dataset"]["name"]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -140,13 +142,14 @@ def main() -> None:
                 ds["train_eval"], num_samples=128, batch_size=16, strategy="balanced", seed=seed, num_workers=0
             )
 
-            for prune_method in ["taylor", "minimax_taylor"]:
+            for prune_method in args.prune_methods:
                 run_tag = f"{ds_name}_{arch}_{prune_method}_s{int(args.sparsity*100)}_seed{seed}"
                 with tracker.start_run(
                     run_name=run_tag,
                     params={
                         "dataset": ds_name, "arch": arch, "prune_method": prune_method,
                         "sparsity": args.sparsity, "seed": seed, "epochs": args.epochs, "gamma": args.gamma,
+                        "calib_per_class": calib_per_class,
                     },
                     tags={"phase": "fase3_generalization"},
                 ):
@@ -175,7 +178,7 @@ def main() -> None:
                         else:
                             quantize_class_weighted_static(
                                 fp32_onnx, int8_onnx, ds["train_eval"], counts,
-                                gamma=args.gamma, samples_per_class=args.calib_per_class, batch_size=8, per_channel=True, seed=seed
+                                gamma=args.gamma, samples_per_class=calib_per_class, batch_size=8, per_channel=True, seed=seed
                             )
                         int8_m = evaluate_onnx_model(int8_onnx, test_loader, classes, minority)
                         size_mb = round(int8_onnx.stat().st_size / (1024 * 1024), 3)
@@ -200,7 +203,7 @@ def main() -> None:
                         })
                         results.append({
                             "dataset": ds_name, "arch": arch, "seed": seed, "sparsity": args.sparsity,
-                            "prune_method": prune_method, "calib": calib,
+                            "prune_method": prune_method, "calib": calib, "calib_per_class": calib_per_class,
                             "params": pruned_params, "base_params": base_params, "size_mb": size_mb,
                             "fp32": fp32_m, "int8": int8_m,
                         })
@@ -221,7 +224,7 @@ def main() -> None:
         title=f"Fase 3 Generalization Ablation: {ds_name}",
         headers=["Arch", "Seed", "Sparsity", "Pruning", "Calib", "Active Params", "Size", "Acc", "Bal-Acc", "Macro-F1", "G-Mean", "MCC", f"{minority} Rec", "Worst Rec"],
         rows=md_rows,
-        notes=[f"gamma={args.gamma}, epochs={args.epochs}"],
+        notes=[f"gamma={args.gamma}, epochs={args.epochs}, calib_per_class={calib_per_class}"],
     )
     print(f"\nSaved JSON: {out_path}\nSaved Report: {report_path}")
 
