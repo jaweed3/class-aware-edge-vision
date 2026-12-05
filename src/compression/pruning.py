@@ -45,7 +45,8 @@ def _accumulate_minimax_grads(
     max_batches: int = 16,
 ) -> dict[nn.Parameter, torch.Tensor]:
     """Compute per-parameter worst-class Taylor saliency: max_k |w * dL_k/dw|."""
-    model.train()
+    # Freeze BatchNorm running stats so single-class slices do not corrupt BN before fine-tuning
+    model.eval()
     criterion = nn.CrossEntropyLoss()
     max_sal: dict[nn.Parameter, torch.Tensor] = {
         p: torch.zeros_like(p.data) for p in model.parameters() if p.requires_grad

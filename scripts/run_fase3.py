@@ -136,6 +136,9 @@ def main() -> None:
             calib_loader = make_calibration_loader(
                 ds["train_eval"], num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0
             )
+            minimax_grad_loader = make_calibration_loader(
+                ds["train_eval"], num_samples=128, batch_size=16, strategy="balanced", seed=seed, num_workers=0
+            )
 
             for prune_method in ["taylor", "minimax_taylor"]:
                 run_tag = f"{ds_name}_{arch}_{prune_method}_s{int(args.sparsity*100)}_seed{seed}"
@@ -148,9 +151,10 @@ def main() -> None:
                     tags={"phase": "fase3_generalization"},
                 ):
                     model = copy.deepcopy(base_model)
+                    grad_loader = minimax_grad_loader if prune_method == "minimax_taylor" else calib_loader
                     model = prune_model_depgraph(
                         model, arch=arch, method=prune_method, sparsity=args.sparsity,
-                        grad_loader=calib_loader, num_classes=len(classes),
+                        grad_loader=grad_loader, num_classes=len(classes),
                         img_size=cfg["dataset"]["img_size"], device=device,
                     )
                     pruned_params = sum(p.numel() for p in model.parameters())
