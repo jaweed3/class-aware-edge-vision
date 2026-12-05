@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import datetime
 from pathlib import Path
 
+import mlflow
 import numpy as np
 import onnxruntime as ort
 from onnxruntime.quantization import (
@@ -23,58 +23,31 @@ from src.eval.metrics import evaluate_onnx_model
 from src.utils.tracker import ExperimentTracker
 
 
-def quantize_variant(
-    fp32_onnx: Path,
-    int8_onnx: Path,
+def collect_per_class_ranges(
+    pre_onnx: Path,
     dataset,
-    counts: dict[str, int],
-    variant: str,
     seed: int,
-    gamma: float = 1.0,
     samples_per_class: int = 16,
-) -> Path:
-    if variant == "percentile_plain":
-        calib_loader = make_calibration_loader(
-            dataset, num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0
-        )
-        return quantize_ort_static(fp32_onnx, int8_onnx, calib_loader, method="percentile", per_channel=True, percentile=99.9)
-
-    rng = np.random.default_rng(seed)
-    targets = np.array(dataset.targets)
-    classes = dataset.classes
-    total_n = sum(counts.values())
-    n_classes = len(classes)
-
-    all_idx: list[int] = []
-    per_class_idx: dict[int, list[int]] = {}
-    for k in range(n_classes):
-        c_idx = np.where(targets == k)[0]
-        take = min(samples_per_class, len(c_idx))
-        chosen = rng.choice(c_idx, size=take, replace=False).tolist()
-        per_class_idx[k] = chosen
-        all_idx.extend(chosen)
-
-    if variant == "percentile_balanced":
-        bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
-        return quantize_ort_static(fp32_onnx, int8_onnx, bal_loader, method="percentile", per_channel=True, percentile=99.9)
-
-    pre_onnx = int8_onnx.with_suffix(".pre.onnx")
-    quant_pre_process(str(fp32_onnx), str(pre_onnx))
+) -> tuple[dict[int, dict[str, tuple[float, float]]], list[int], dict[str, tuple[float, float]]]:
+    """Collect per-class 99.9% percentile ranges and global random percentile ranges once per model."""
     sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
     input_name = sess.get_inputs()[0].name
     del sess
 
-    raw_weights = {
-        k: (total_n / (n_classes * max(1, counts[cls]))) ** gamma
-        for k, cls in enumerate(classes)
-    }
-    w_sum = sum(raw_weights.values())
-    weights = {k: v / w_sum for k, v in raw_weights.items()}
+    rng = np.random.default_rng(seed)
+    targets = np.array(dataset.targets)
+    n_classes = len(dataset.classes)
 
     per_class_ranges: dict[int, dict[str, tuple[float, float]]] = {}
+    all_idx: list[int] = []
 
     for k in range(n_classes):
-        loader_k = DataLoader(Subset(dataset, per_class_idx[k]), batch_size=8, shuffle=False, num_workers=0)
+        c_idx = np.where(targets == k)[0]
+        take = min(samples_per_class, len(c_idx))
+        chosen = rng.choice(c_idx, size=take, replace=False).tolist()
+        all_idx.extend(chosen)
+
+        loader_k = DataLoader(Subset(dataset, chosen), batch_size=8, shuffle=False, num_workers=0)
         cal = create_calibrator(
             str(pre_onnx),
             None,
@@ -85,19 +58,56 @@ def quantize_variant(
         td = cal.compute_data().data
         per_class_ranges[k] = {t: (float(v.lowest), float(v.highest)) for t, v in td.items()}
 
-    # If tail_guard_only, get plain global percentile ranges first
-    global_ranges: dict[str, tuple[float, float]] = {}
-    if variant == "tail_guard_only":
-        g_loader = make_calibration_loader(dataset, num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0)
-        cal_g = create_calibrator(
-            str(pre_onnx),
-            None,
-            calibrate_method=CalibrationMethod.Percentile,
-            extra_options={"num_bins": 2048, "percentile": 99.9},
+    g_loader = make_calibration_loader(dataset, num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0)
+    cal_g = create_calibrator(
+        str(pre_onnx),
+        None,
+        calibrate_method=CalibrationMethod.Percentile,
+        extra_options={"num_bins": 2048, "percentile": 99.9},
+    )
+    cal_g.collect_data(TorchCalibrationDataReader(g_loader, input_name=input_name))
+    td_g = cal_g.compute_data().data
+    global_ranges = {t: (float(v.lowest), float(v.highest)) for t, v in td_g.items()}
+
+    return per_class_ranges, all_idx, global_ranges
+
+
+def quantize_variant_cached(
+    fp32_onnx: Path,
+    pre_onnx: Path,
+    int8_onnx: Path,
+    dataset,
+    counts: dict[str, int],
+    variant: str,
+    seed: int,
+    per_class_ranges: dict[int, dict[str, tuple[float, float]]],
+    all_idx: list[int],
+    global_ranges: dict[str, tuple[float, float]],
+    gamma: float = 1.0,
+) -> Path:
+    if variant == "percentile_plain":
+        calib_loader = make_calibration_loader(
+            dataset, num_samples=128, batch_size=16, strategy="random", seed=seed, num_workers=0
         )
-        cal_g.collect_data(TorchCalibrationDataReader(g_loader, input_name=input_name))
-        td_g = cal_g.compute_data().data
-        global_ranges = {t: (float(v.lowest), float(v.highest)) for t, v in td_g.items()}
+        return quantize_ort_static(fp32_onnx, int8_onnx, calib_loader, method="percentile", per_channel=True, percentile=99.9)
+
+    if variant == "percentile_balanced":
+        bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
+        return quantize_ort_static(fp32_onnx, int8_onnx, bal_loader, method="percentile", per_channel=True, percentile=99.9)
+
+    sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
+    input_name = sess.get_inputs()[0].name
+    del sess
+
+    classes = dataset.classes
+    total_n = sum(counts.values())
+    n_classes = len(classes)
+    raw_weights = {
+        k: (total_n / (n_classes * max(1, counts[cls]))) ** gamma
+        for k, cls in enumerate(classes)
+    }
+    w_sum = sum(raw_weights.values())
+    weights = {k: v / w_sum for k, v in raw_weights.items()}
 
     minority_k = min(range(n_classes), key=lambda k: counts[classes[k]])
     overrides: dict[str, list[dict[str, np.float32]]] = {}
@@ -134,8 +144,6 @@ def quantize_variant(
         per_channel=True,
         extra_options={"TensorQuantOverrides": overrides},
     )
-    if pre_onnx.exists():
-        pre_onnx.unlink()
     return int8_onnx
 
 
@@ -165,6 +173,7 @@ def main() -> None:
         ds = ds_cache[ds_name]
         classes = ds["test"].classes
         counts = class_counts(ds["train_eval"])
+        sorted_classes = sorted(classes, key=lambda c: counts[c])
         test_loader = DataLoader(ds["test"], batch_size=32, shuffle=False, num_workers=0)
         spc = 8 if ds_name == "plantvillage" else 16
 
@@ -173,27 +182,54 @@ def main() -> None:
             if fp32_onnx is None:
                 print(f"[SKIP] Missing {ds_name} {arch} s{sp} seed{seed}")
                 continue
+
+            pre_onnx = Path(f"results/onnx/ablate_{ds_name}_{arch}_s{sp}_seed{seed}.pre.onnx")
+            quant_pre_process(str(fp32_onnx), str(pre_onnx))
+            per_class_ranges, all_idx, global_ranges = collect_per_class_ranges(
+                pre_onnx, ds["train_eval"], seed=seed, samples_per_class=spc
+            )
+
             for var in variants:
                 int8_onnx = Path(f"results/onnx/ablate_{ds_name}_{arch}_s{sp}_seed{seed}_{var}.onnx")
-                quantize_variant(fp32_onnx, int8_onnx, ds["train_eval"], counts, var, seed, samples_per_class=spc)
+                quantize_variant_cached(
+                    fp32_onnx, pre_onnx, int8_onnx, ds["train_eval"], counts, var, seed,
+                    per_class_ranges, all_idx, global_ranges,
+                )
                 m = evaluate_onnx_model(int8_onnx, test_loader, classes, minority)
-                print(f"[{ds_name:15s} | {arch:15s} | s{sp} | seed={seed} | {var:16s}] acc={m['accuracy']:.4f} bal={m['balanced_accuracy']:.4f} mf1={m['macro_f1']:.4f} min_rec={m['minority_recall']:.4f} worst={m['worst_class_recall']:.4f}")
-                tracker.log_run(
+                print(
+                    f"[{ds_name:15s} | {arch:15s} | s{sp} | seed={seed} | {var:19s}] "
+                    f"acc={m['accuracy']:.4f} bal={m['balanced_accuracy']:.4f} mf1={m['macro_f1']:.4f} "
+                    f"min_rec={m['minority_recall']:.4f} worst={m['worst_class_recall']:.4f}"
+                )
+                with tracker.start_run(
                     run_name=f"{ds_name}_{arch}_s{sp}_seed{seed}_{var}",
-                    params={"dataset": ds_name, "arch": arch, "sparsity": sp / 100.0, "seed": seed, "calib_variant": var},
-                    metrics={
+                    params={
+                        "dataset": ds_name, "arch": arch, "sparsity": sp / 100.0,
+                        "seed": seed, "calib_variant": var, "samples_per_class": spc,
+                    },
+                    tags={"phase": "calibration_component_ablation"},
+                ):
+                    tracker.log_final_metrics({
                         "accuracy": m["accuracy"], "balanced_accuracy": m["balanced_accuracy"],
                         "macro_f1": m["macro_f1"], "gmean": m["gmean"], "mcc": m["mcc"],
                         "minority_recall": m["minority_recall"], "worst_class_recall": m["worst_class_recall"],
-                    },
-                    tags={"phase": "calibration_component_ablation"},
-                )
+                    })
+                    # Log per-class recall & F1 sorted from rarest to most frequent class (curve in MLflow)
+                    for rank, cls_name in enumerate(sorted_classes):
+                        mlflow.log_metrics({
+                            "class_recall_sorted": m["per_class_recall"][cls_name],
+                            "class_f1_sorted": m["per_class_f1"][cls_name],
+                            "class_train_count": float(counts[cls_name]),
+                        }, step=rank)
+
                 results.append({"dataset": ds_name, "arch": arch, "sparsity": sp / 100.0, "seed": seed, "variant": var, "int8": m})
                 grouped[(ds_name, arch, sp, var)].append(m)
                 if int8_onnx.exists():
                     int8_onnx.unlink()
 
-    Path("results/calibration_component_ablation.json").write_text(json.dumps(results, indent=2))
+            if pre_onnx.exists():
+                pre_onnx.unlink()
+            Path("results/calibration_component_ablation.json").write_text(json.dumps(results, indent=2))
 
     def fmt(vals: list[float]) -> str:
         return f"{np.mean(vals):.4f} ± {np.std(vals, ddof=1):.4f}" if len(vals) > 1 else f"{vals[0]:.4f}"
@@ -210,7 +246,7 @@ def main() -> None:
         ])
     rep = tracker.write_markdown_report(
         filename_prefix="calibration_component_ablation",
-        title="Calibration Component Ablation (Taylor-Pruned Models, 3 Seeds)",
+        title="Calibration Component Ablation (Taylor-Pruned Models, All Datasets)",
         headers=["Dataset", "Arch", "Sparsity", "Variant", "Seeds", "Acc", "Bal-Acc", "Macro-F1", "Minority Rec", "Worst Rec"],
         rows=rows,
     )
