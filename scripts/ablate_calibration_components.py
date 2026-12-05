@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -92,7 +93,16 @@ def quantize_variant_cached(
         return quantize_ort_static(fp32_onnx, int8_onnx, calib_loader, method="percentile", per_channel=True, percentile=99.9)
 
     if variant == "percentile_balanced":
-        bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
+        # PlantVillage (K=38): 3/class=114 images (divisible by batch_size=6) avoids ORT histogram OOM/inhomogeneous batch errors
+        if len(classes) > 20:
+            rng_pb = np.random.default_rng(seed)
+            pb_idx = []
+            for k in range(n_classes):
+                c_idx = np.where(targets == k)[0]
+                pb_idx.extend(rng_pb.choice(c_idx, size=min(3, len(c_idx)), replace=False).tolist())
+            bal_loader = DataLoader(Subset(dataset, pb_idx), batch_size=6, shuffle=False, num_workers=0)
+        else:
+            bal_loader = DataLoader(Subset(dataset, all_idx), batch_size=8, shuffle=False, num_workers=0)
         return quantize_ort_static(fp32_onnx, int8_onnx, bal_loader, method="percentile", per_channel=True, percentile=99.9)
 
     sess = ort.InferenceSession(str(pre_onnx), providers=["CPUExecutionProvider"])
@@ -169,7 +179,13 @@ def main() -> None:
     ds_cache: dict[str, dict] = {}
     for ds_name, root, minority, arch, sp, seeds in configs:
         if ds_name not in ds_cache:
-            ds_cache[ds_name] = build_datasets(root)
+            raw_ds = build_datasets(root)
+            ds_cache[ds_name] = {
+                "train_eval": raw_ds["train_eval"],
+                "test": raw_ds["test"],
+            }
+            del raw_ds
+            gc.collect()
         ds = ds_cache[ds_name]
         classes = ds["test"].classes
         counts = class_counts(ds["train_eval"])
