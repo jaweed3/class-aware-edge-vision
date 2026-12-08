@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Class-Aware Structured Pruning and Post-Training Quantization for Imbalanced Agricultural Edge Vision"
 message: "If you use this software or experimental artifacts, please cite this repository."
 type: software
-version: "v1.0.0"
-date-released: "2026-12-05"
+version: "v1.0.1"
+date-released: "2026-12-09"
 repository-code: "https://github.com/jaweed3/class-aware-edge-vision"
 url: "https://doi.org/10.5281/zenodo.24849000"
 doi: "10.5281/zenodo.24849000"

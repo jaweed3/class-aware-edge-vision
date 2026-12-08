@@ -27,6 +27,7 @@
 \newlabel{ipsj@firstpage}{{}{1}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {1}\hskip 1em{Introduction}}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}\hskip 1em{Related Work}}{1}{}\protected@file@percent }
+\newlabel{sec:related}{{2}{1}{}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}{Agricultural and Livestock Edge Vision}}{1}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}{Structured Pruning and Post-Training Quantization}}{1}{}\protected@file@percent }
 \citation{hooker2020compressed}
@@ -43,27 +44,46 @@
 \citation{chicco2020advantages}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}{Class Imbalance and Compression Fairness}}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}\hskip 1em{Methodology}}{2}{}\protected@file@percent }
+\newlabel{sec:method}{{3}{2}{}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}{Problem Formulation}}{2}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}{Stage 1: DepGraph Minimax-Taylor Structured Pruning}}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}{Stage 2: Class-Weighted Percentile Calibration (\texttt  {cw\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}pct})}}{2}{}\protected@file@percent }
+\newlabel{sec:pruning}{{3.2}{2}{}{subsection.3.2}{}}
+\newlabel{eq:minimax}{{1}{2}{}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}{Stage 2: Class-Weighted Percentile Calibration (CW-Pct)}}{2}{}\protected@file@percent }
+\newlabel{sec:cwpct}{{3.3}{2}{}{subsection.3.3}{}}
+\newlabel{eq:weight}{{2}{2}{}{equation.2}{}}
+\newlabel{eq:guard}{{3}{2}{}{equation.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}{Experimental Setup}}{2}{}\protected@file@percent }
-\newlabel{tab:phase1_calib}{{1}{3}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}{Datasets}}{2}{}\protected@file@percent }
+\newlabel{tab:datasets}{{1}{3}{}{table.1}{}}
+\newlabel{tab:phase1_calib}{{2}{3}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}{Models, Metrics, and Seeds}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}{Edge Profiling}}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}\hskip 1em{Results}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}{Phase 1: Calibration and Pruning Diagnostic (\texttt  {poultry\unhbox \voidb@x \kern .06em\vbox {\hrule width.3em}sterile})}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}{Phase 2 \& 3: Multi-Dataset and Multi-Seed Evaluation}}{3}{}\protected@file@percent }
+\newlabel{sec:results}{{4}{3}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}{Calibration and Pruning Diagnostic on Poultry-Sterile}}{3}{}\protected@file@percent }
+\newlabel{sec:phase1}{{4.1}{3}{}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}{Multi-Dataset and Multi-Seed Evaluation}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}{Calibration and PTQ Collapse}}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}{Minimax-Taylor versus Taylor}}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}{Calibration Component Ablation}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}{Phase 4: Raspberry Pi 5 Edge Profiling}}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}{Discussion and Limitations}}{3}{}\protected@file@percent }
+\newlabel{sec:ablation}{{4.3}{3}{}{subsection.4.3}{}}
+\newlabel{tab:phase1_prune}{{3}{4}{}{table.3}{}}
+\newlabel{tab:phase3}{{4}{4}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}{Raspberry Pi 5 Edge Profiling}}{4}{}\protected@file@percent }
+\newlabel{fig:pareto}{{1}{4}{}{figure.1}{}}
+\newlabel{tab:calib_ablate}{{5}{5}{}{table.5}{}}
+\newlabel{tab:rpi5}{{6}{5}{}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}{Discussion and Limitations}}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.1}{Minimax-Taylor Pruning}}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.2}{Calibration Trade-offs on MobileNetV2}}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.3}{Statistical Power}}{5}{}\protected@file@percent }
 \bibstyle{ipsjunsrt-e}
 \bibdata{references}
 \bibcite{mohanty2016using}{1}
 \bibcite{yang2022appleleaf9}{2}
 \bibcite{machuve2022poultry}{3}
 \bibcite{sandler2018mobilenetv2}{4}
-\newlabel{tab:phase1_prune}{{2}{4}{}{table.2}{}}
-\newlabel{tab:phase3}{{3}{4}{}{table.3}{}}
-\newlabel{fig:pareto}{{1}{4}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}\hskip 1em{Conclusion}}{4}{}\protected@file@percent }
 \bibcite{tan2019efficientnet}{5}
 \bibcite{mehta2022mobilevit}{6}
 \bibcite{fang2023depgraph}{7}
@@ -76,8 +96,9 @@
 \bibcite{molchanov2019importance}{14}
 \bibcite{sheng2018quantization}{15}
 \bibcite{cui2019class}{16}
-\newlabel{tab:calib_ablate}{{4}{5}{}{table.4}{}}
-\newlabel{tab:rpi5}{{5}{5}{}{table.5}{}}
 \newlabel{fig:cm}{{2}{6}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.4}{Scope and Validity}}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}\hskip 1em{Conclusion}}{6}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{5}{6}{}{section.5}{}}
 \newlabel{ipsj@lastpage}{{}{6}}
 \gdef \@abspage@last{6}

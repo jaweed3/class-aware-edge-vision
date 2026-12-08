@@ -3,25 +3,40 @@
 \usepackage{graphicx}
 \usepackage{latexsym}
 \usepackage{amsmath,amssymb}
+\usepackage{xspace}
 \usepackage[varg]{txfonts}
 \makeatletter
 \input{ot1txtt.fd}
 \makeatother
 
-\setcounter{volume}{00}
-\setcounter{number}{0}
+\setcounter{volume}{34}
+\setcounter{number}{12}
 \setcounter{page}{1}
+
+
+% ---- naming macros (keep method/dataset names consistent) ----
+\newcommand{\Taylor}{Taylor\xspace}
+\newcommand{\MinimaxTaylor}{Minimax-Taylor\xspace}
+\newcommand{\MinMax}{MinMax\xspace}
+\newcommand{\cwpct}{CW-Pct\xspace}
+\newcommand{\plainpct}{Plain-Pct\xspace}
+\newcommand{\balpct}{Balanced-Pct\xspace}
+\newcommand{\guardonly}{Guard-Only\xspace}
+\newcommand{\cwnoguard}{CW-NoGuard\xspace}
+\newcommand{\poultry}{Poultry-Sterile\xspace}
+\newcommand{\appleleaf}{AppleLeaf9\xspace}
+\newcommand{\plantvillage}{PlantVillage\xspace}
 
 \begin{document}
 
-\title{Class-Aware Calibration and Structured Pruning\\
+\title{Structured Pruning and Percentile INT8 Calibration\\
 for Imbalanced Agricultural Edge Vision}
 
-\affiliate{AFF}{[Author Affiliation Placeholder]}
-\author{[Author Name Placeholder]}{AFF}[author@example.edu]
+\affiliate{AFF}{[Anonymized for Blind Review]}
+\author{[Anonymized for Blind Review]}{AFF}[]
 
 \begin{abstract}
-Deploying deep vision models on resource-constrained edge devices for agricultural and livestock disease diagnostics requires structured channel pruning and static INT8 post-training quantization (PTQ). However, standard compression pipelines optimize aggregate accuracy and can disproportionately degrade minority- and worst-class recall on imbalanced field datasets. We investigate a class-aware compression pipeline combining DepGraph Taylor / Minimax-Taylor structured pruning with Class-Weighted Percentile INT8 Calibration (\texttt{cw\_pct}), which blends per-class 99.9th-percentile activation ranges via inverse-frequency weights and minority-tail protection. Evaluated across three exact/near-duplicate-filtered agricultural benchmarks (\texttt{poultry\_sterile}, \texttt{appleleaf9}, and \texttt{plantvillage}, with imbalance ratios from $3.79\times$ to $36.28\times$), \texttt{cw\_pct} prevents catastrophic MinMax PTQ collapse in pruned EfficientNet-B0---recovering \texttt{plantvillage} ($n=1$ seed, 18 minority test samples) from 31.72\% (0.00\% worst-class recall) to 98.97\% (87.29\% worst-class recall), boosting 3-seed \texttt{appleleaf9} minority recall by +18.00\,pp and worst-class recall by +43.55\,pp, and boosting 3-seed \texttt{poultry\_sterile} minority recall by +30.74\,pp over MinMax PTQ. Five-variant component ablation across all three datasets shows that 99.9\% percentile clipping drives most of the MinMax-to-INT8 recovery, while class-weighted calibration adds +1.63\,pp Accuracy, +2.00\,pp Macro-F1, and +3.68\,pp worst-class recall over plain percentile calibration on 9-class \texttt{appleleaf9} EfficientNet-B0 (+1.19\,pp Accuracy and +0.69\,pp Macro-F1 over balanced percentile sampling). Meanwhile, Minimax-Taylor pruning reduces variance on 4-class \texttt{poultry\_sterile} MobileNetV2 ($s=0.5$, 84.87\% $\pm$ 1.08\% minority recall) but generally trails standard Taylor pruning across $K \in \{4, 9, 38\}$. On Raspberry Pi 5 (\texttt{aarch64}, ONNX Runtime 1.29.0, 4 threads), pruned INT8 \texttt{MobileNetV2} ($s=0.5$, 0.89--0.93\,MB) reaches 159--216\,FPS (3.2--4.3$\times$ over unpruned FP32, 1.3--1.6$\times$ over pruned FP32) and pruned INT8 \texttt{EfficientNet-B0} ($s=0.3$, 3.03--3.08\,MB) reaches 56--65\,FPS (2.3--2.7$\times$ over unpruned FP32, 1.5--1.6$\times$ over pruned FP32) with 100\% \texttt{QLinearConv} fusion.
+Deploying vision models on edge devices for agricultural diagnostics requires structured channel pruning and static INT8 post-training quantization (PTQ). We empirically evaluate DepGraph pruning (Taylor and worst-class Minimax-Taylor) combined with INT8 PTQ on three deduplicated, imbalanced agricultural datasets (Poultry-Sterile, AppleLeaf9, and PlantVillage; imbalance ratios $3.79\times$--$36.28\times$). Standard MinMax calibration collapses pruned EfficientNet-B0, reducing PlantVillage accuracy to 31.72\% (single seed) with 0.00\% worst-class recall. A five-variant calibration ablation shows that 99.9\% percentile clipping alone accounts for nearly all of the recovery (98.91\% accuracy on PlantVillage and 97.05\% on Poultry-Sterile). Adding inverse-frequency class weighting and a minority-tail guard yields only modest, dataset-dependent gains: on AppleLeaf9 EfficientNet-B0 it improves Macro-F1 by 2.00\,pp over plain percentile clipping, within cross-seed noise, while it trails plain and balanced percentile clipping on Poultry-Sterile. Minimax-Taylor pruning generally trails standard Taylor pruning. On a Raspberry Pi 5, pruned INT8 MobileNetV2 (0.89--0.93\,MB) reaches 159--216\,FPS and pruned INT8 EfficientNet-B0 (3.06--3.08\,MB) reaches 56--63\,FPS.
 \end{abstract}
 
 \begin{keyword}
@@ -33,235 +48,292 @@ Model compression, structured pruning, post-training quantization, class imbalan
 \section{Introduction}
 Automated disease screening in crops~\cite{mohanty2016using,yang2022appleleaf9} and poultry~\cite{machuve2022poultry} increasingly targets offline edge hardware such as Raspberry Pi single-board computers. To meet strict memory and latency budgets, compact backbones such as MobileNetV2~\cite{sandler2018mobilenetv2}, EfficientNet-B0~\cite{tan2019efficientnet}, and MobileViT-S~\cite{mehta2022mobilevit} are compressed via DepGraph structured channel pruning~\cite{fang2023depgraph} and static INT8 post-training quantization (PTQ)~\cite{nagel2021white,wu2020integer}.
 
-However, standard compression is not class-neutral~\cite{hooker2020compressed,tran2022pruning}, and naive MinMax calibration collapses architectures with outlier-prone activations. We bridge this gap by introducing class-aware saliency and calibration directly into the pruning--PTQ pipeline and evaluating with imbalance-robust metrics~\cite{brodersen2010balanced,chicco2020advantages} across three deduplicated agricultural datasets and physical Raspberry Pi 5 hardware.
+However, standard compression is not always class-neutral~\cite{hooker2020compressed,tran2022pruning}, and naive MinMax calibration collapses architectures with outlier-prone activations. We therefore evaluate standard and class-aware criteria across both stages of the pruning--PTQ pipeline, using imbalance-robust metrics~\cite{brodersen2010balanced,chicco2020advantages}, on three deduplicated agricultural datasets and physical Raspberry Pi 5 hardware.
+
+The contributions of this paper are threefold. First, we provide a controlled evaluation of Taylor and worst-class Minimax-Taylor DepGraph pruning followed by static INT8 PTQ on three imbalanced datasets with imbalance ratios from $3.79\times$ to $36.28\times$. Second, we present a five-variant calibration ablation that separates the effects of percentile clipping, class-balanced sampling, inverse-frequency weighting, and minority-tail protection. Third, we report on-device profiling on a Raspberry Pi 5 that separates the speedup due to pruning from that due to quantization.
+
+The rest of this paper is organized as follows. Section~\ref{sec:related} reviews related work on agricultural edge vision, structured pruning and PTQ, and compression under class imbalance. Section~\ref{sec:method} describes the pruning and calibration methods and the experimental setup. Section~\ref{sec:results} presents the results, the calibration ablation, the edge profiling, and a discussion of limitations. Section~\ref{sec:conclusion} concludes the paper.
 
 \section{Related Work}
+\label{sec:related}
 
 \subsection{Agricultural and Livestock Edge Vision}
 Deep learning has enabled automated plant and livestock disease screening on low-cost hardware. Mohanty et~al.~\cite{mohanty2016using} established image-based crop pathology on PlantVillage (38 classes), while Yang et~al.~\cite{yang2022appleleaf9} introduced AppleLeaf9 (9 classes, mostly in-the-wild images), whose natural disease prevalence induces strong class skew. For livestock monitoring, Machuve et~al.~\cite{machuve2022poultry} curated a poultry fecal dataset covering Healthy, Coccidiosis, Salmonella, and Newcastle Disease (NCD). Lightweight backbones such as MobileNetV2~\cite{sandler2018mobilenetv2}, EfficientNet-B0~\cite{tan2019efficientnet}, and MobileViT-S~\cite{mehta2022mobilevit} are natural candidates for offline edge deployment on these tasks. In the agricultural edge-vision literature we reviewed, compression is typically reported through aggregate accuracy, model size, and latency; per-class or minority-class recall after pruning and INT8 quantization is seldom the primary reported outcome. This paper focuses on that gap.
 
 \subsection{Structured Pruning and Post-Training Quantization}
-Unlike unstructured sparsity, structured channel pruning removes coupled filters and yields direct speedups on commodity CPUs. Fang et~al.~\cite{fang2023depgraph} proposed DepGraph to automatically group coupled layers across CNNs and ViTs, and Molchanov et~al.~\cite{molchanov2019importance} formulated first-order Taylor saliency to approximate the loss sensitivity of removing a parameter. For deployment, static INT8 post-training quantization (PTQ)~\cite{nagel2021white,wu2020integer} avoids the cost of Quantization-Aware Training (QAT) by calibrating activation ranges with MinMax, Entropy, or Percentile heuristics. Calibration choice matters most for architectures with outlier-prone activations: Sheng et~al.~\cite{sheng2018quantization} showed that depthwise separable convolutions in MobileNets can produce wide, outlier-driven value ranges that degrade quantized accuracy, and Wu et~al.~\cite{wu2020integer} provide an empirical comparison of calibration strategies for INT8 inference. Consistent with this, our own diagnostic (Table~1) shows that EfficientNet-B0 and MobileViT-S, which use smooth asymmetric activations such as SiLU/Swish, degrade sharply under MinMax/Entropy calibration, whereas Percentile calibration largely recovers FP32 accuracy.
+Unlike unstructured sparsity, structured channel pruning removes coupled filters and yields direct speedups on commodity CPUs. Fang et~al.~\cite{fang2023depgraph} proposed DepGraph to automatically group coupled layers across CNNs and ViTs, and Molchanov et~al.~\cite{molchanov2019importance} formulated first-order Taylor saliency to approximate the loss sensitivity of removing a parameter. For deployment, static INT8 PTQ~\cite{nagel2021white,wu2020integer} avoids the cost of Quantization-Aware Training (QAT) by calibrating activation ranges with MinMax, Entropy, or Percentile heuristics. Calibration choice matters most for architectures with outlier-prone activations: Sheng et~al.~\cite{sheng2018quantization} showed that depthwise separable convolutions in MobileNets can produce wide, outlier-driven value ranges that degrade quantized accuracy, and Wu et~al.~\cite{wu2020integer} provide an empirical comparison of calibration strategies for INT8 inference. Consistent with this, our own diagnostic (\tabref{tab:phase1_calib}) shows that EfficientNet-B0 and MobileViT-S, which use smooth asymmetric activations such as SiLU/Swish, degrade sharply under MinMax calibration (ONNX Runtime Entropy produced identical scale initializers), whereas Percentile calibration largely recovers FP32 accuracy.
 
 \subsection{Class Imbalance and Compression Fairness}
-Hooker et~al.~\cite{hooker2020compressed} showed that compressed models disproportionately forget rare, long-tail exemplars even when top-1 accuracy remains stable, and Tran et~al.~\cite{tran2022pruning} showed that pruning can exacerbate accuracy disparities across subgroups. Class-balanced reweighting~\cite{cui2019class} mitigates skew during training, while Balanced Accuracy~\cite{brodersen2010balanced} and MCC~\cite{chicco2020advantages} provide metrics that remain informative under imbalance. However, standard DepGraph pruning and ONNX Runtime static PTQ pipelines treat all classes uniformly in their saliency and calibration statistics. To our knowledge, class-aware criteria have not been applied jointly to the pruning and calibration stages of such a pipeline. We therefore study two class-aware components: (i) a worst-class (minimax) Taylor saliency inside DepGraph pruning, and (ii) a class-weighted percentile calibration with minority-tail protection (\texttt{cw\_pct}) for static QDQ INT8 PTQ. Because the calibration component combines three elements (percentile clipping, inverse-frequency weighting, and tail protection), we evaluate it against plain percentile calibration in Section~4.3 to separate the effect of class awareness from that of percentile clipping alone.
+Hooker et~al.~\cite{hooker2020compressed} showed that compressed models disproportionately forget rare, long-tail exemplars even when top-1 accuracy remains stable, and Tran et~al.~\cite{tran2022pruning} showed that pruning can exacerbate accuracy disparities across subgroups. Class-balanced reweighting~\cite{cui2019class} mitigates skew during training, while Balanced Accuracy~\cite{brodersen2010balanced} and MCC~\cite{chicco2020advantages} provide metrics that remain informative under imbalance. However, standard DepGraph pruning and ONNX Runtime static PTQ pipelines treat all classes uniformly in their saliency and calibration statistics, and within such pipelines class-aware criteria have not been systematically evaluated against plain percentile clipping. We therefore study two class-aware components: (i)~a worst-class (minimax) Taylor saliency inside DepGraph pruning, and (ii)~a class-weighted percentile calibration with minority-tail protection (CW-Pct) for static QDQ INT8 PTQ. Because the calibration component combines three elements (percentile clipping, inverse-frequency weighting, and tail protection), we ablate it against plain percentile calibration in Section~\ref{sec:ablation} to separate the effect of class awareness from that of percentile clipping alone.
 
 \section{Methodology}
+\label{sec:method}
 
 \subsection{Problem Formulation}
-Let $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ be an imbalanced multi-class dataset with $K$ classes and class counts $N_1, \dots, N_K$, where $\mathrm{IR} = \max_k N_k / \min_k N_k \gg 1$. Deploying a pre-trained FP32 network $f_\theta$ onto an ARM edge CPU via ONNX Runtime requires structured channel pruning to target sparsity $s \in (0,1)$ followed by static INT8 PTQ. Standard pipelines minimize global cross-entropy $\mathcal{L}(\theta)$ and global activation ranges, harming minority- and worst-class recall.
+Let $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ be an imbalanced multi-class dataset with $K$ classes and class counts $N_1, \dots, N_K$, where $\mathrm{IR} = \max_k N_k / \min_k N_k \gg 1$. Deploying a pre-trained FP32 network $f_\theta$ onto an ARM edge CPU via ONNX Runtime requires structured channel pruning to a target sparsity $s \in (0,1)$, followed by static INT8 PTQ. Standard pipelines minimize the global cross-entropy $\mathcal{L}(\theta)$ and use global activation ranges, which harms minority- and worst-class recall.
 
 \subsection{Stage 1: DepGraph Minimax-Taylor Structured Pruning}
-We use DepGraph (\texttt{torch\_pruning})~\cite{fang2023depgraph} to resolve inter-layer structural couplings (skip connections, depthwise separable convolutions, and Squeeze-and-Excitation blocks) into prunable parameter groups while protecting the final classification head.
+\label{sec:pruning}
+We use the DepGraph implementation in Torch-Pruning~\cite{fang2023depgraph} to resolve inter-layer structural couplings (skip connections, depthwise separable convolutions, and Squeeze-and-Excitation blocks) into prunable parameter groups while protecting the final classification head.
 
-Standard first-order Taylor pruning~\cite{molchanov2019importance} scores each parameter $w$ by $|w \cdot \nabla_w \mathcal{L}|$ over mixed mini-batches, biasing importance toward majority classes. To protect minority-class representations, we compute per-class Taylor saliency over a class-balanced calibration subset (128 images, 8 batches of 16) with BatchNorm layers frozen in evaluation mode (\texttt{model.eval()}) so single-class slices do not corrupt running statistics, and assign each parameter its worst-case (minimax) class importance:
+Standard first-order Taylor pruning~\cite{molchanov2019importance} scores each parameter $w$ by $|w \cdot \nabla_w \mathcal{L}|$ over mixed mini-batches, which biases importance toward majority classes. To protect minority-class representations, we compute per-class Taylor saliency over a class-balanced calibration subset (128 images, 8 batches of 16) with the BatchNorm layers frozen in evaluation mode, so that single-class slices do not corrupt the running statistics. Each parameter is then assigned its worst-case (minimax) class importance:
 \begin{equation}
 I_{\mathrm{minimax}}(w) = \max_{k \in \{1,\dots,K\}} \left| w \cdot \frac{\partial \mathcal{L}_k}{\partial w} \right|,
+\label{eq:minimax}
 \end{equation}
-where $\mathcal{L}_k$ is the cross-entropy loss evaluated exclusively on samples of class $k$. Within DepGraph's \texttt{GroupTaylorImportance} (mean group reduction and mean normalization), we inject the gradient proxy $\tilde{g}_w = I_{\mathrm{minimax}}(w) / (s_w \cdot \max(|w|, 10^{-12}))$ with $s_w = +1$ for $w \ge 0$ and $s_w = -1$ for $w < 0$, so that $s_w$ is always non-zero and $|w \cdot \tilde{g}_w| = I_{\mathrm{minimax}}(w)$. One-shot global structural pruning is applied at sparsity $s \in \{0.3, 0.5\}$, followed by fine-tuning with AdamW ($\mathrm{lr}=5\times 10^{-5}$, weight decay $10^{-4}$, cosine annealing, selecting the best validation Macro-F1 checkpoint).
+where $\mathcal{L}_k$ is the cross-entropy loss evaluated exclusively on samples of class $k$. Within the group Taylor importance of DepGraph (mean group reduction and mean normalization), we inject the gradient proxy $\tilde{g}_w = I_{\mathrm{minimax}}(w) / (s_w \cdot \max(|w|, 10^{-12}))$ with $s_w = +1$ for $w \ge 0$ and $s_w = -1$ for $w < 0$, so that $s_w$ is always non-zero and $|w \cdot \tilde{g}_w| = I_{\mathrm{minimax}}(w)$. One-shot global structural pruning is applied at sparsity $s \in \{0.3, 0.5\}$, followed by fine-tuning with AdamW (learning rate $5\times 10^{-5}$, weight decay $10^{-4}$, cosine annealing), selecting the checkpoint with the best validation Macro-F1.
 
-\subsection{Stage 2: Class-Weighted Percentile Calibration (\texttt{cw\_pct})}
-Pruned FP32 models are exported to ONNX (opset 17), pre-processed via \texttt{quant\_pre\_process}, and quantized to static QDQ INT8 format (per-channel \texttt{QInt8} weights, \texttt{QUInt8} activations; logged under \texttt{cw\_mse} in raw artifact files). To stabilize asymmetric/outlier-prone activations without QAT, we compute per-class Percentile (99.9\%, 2048 histogram bins) dynamic ranges $[l_k^{(t)}, u_k^{(t)}]$ for every activation tensor $t$ using $S$ randomly sampled training images per class ($S=16$ for $K \le 9$; $S=8$ for $K=38$, batch size 8). Each class $k$ receives a normalized inverse-frequency weight:
+\subsection{Stage 2: Class-Weighted Percentile Calibration (CW-Pct)}
+\label{sec:cwpct}
+The pruned FP32 models are exported to ONNX (opset 17), pre-processed with the ONNX Runtime quantization pre-processing tool, and quantized to the static QDQ INT8 format (per-channel signed 8-bit weights and unsigned 8-bit activations). To stabilize asymmetric and outlier-prone activations without QAT, we compute per-class percentile (99.9\%, 2048 histogram bins) dynamic ranges $[l_k^{(t)}, u_k^{(t)}]$ for every activation tensor $t$, using $S$ randomly sampled training images per class ($S=16$ for $K \le 9$ and $S=8$ for $K=38$; batch size 8). Each class $k$ receives a normalized inverse-frequency weight:
 \begin{equation}
 w_k = \frac{\tilde{w}_k}{\sum_{j=1}^K \tilde{w}_j}, \qquad \tilde{w}_k = \left(\frac{N}{K \cdot \max(1, N_k)}\right)^\gamma,
+\label{eq:weight}
 \end{equation}
 with $\gamma = 1.0$. The calibrated tensor bounds are blended across classes and guarded against minority-tail clipping:
 \begin{equation}
 l^{(t)} = \min\!\left(\sum_{k=1}^K w_k l_k^{(t)},\; l_{k_{\min}}^{(t)}\right), \quad
 u^{(t)} = \max\!\left(\sum_{k=1}^K w_k u_k^{(t)},\; u_{k_{\min}}^{(t)}\right),
+\label{eq:guard}
 \end{equation}
-where $k_{\min} = \arg\min_k N_k$. Bounds are passed to ONNX Runtime \texttt{quantize\_static} via \texttt{TensorQuantOverrides}.
+where $k_{\min} = \arg\min_k N_k$. The resulting bounds are passed to the ONNX Runtime static quantization routine as per-tensor range overrides.
 
 \subsection{Experimental Setup}
-All datasets were deduplicated via exact SHA-256 hash and perceptual 64-bit dHash prior to stratified splitting ($224\times 224$ RGB, ImageNet normalization); we refer to these exact/near-duplicate-filtered partitions as \emph{sterile} splits:
-\begin{itemize}
-\item \textbf{\texttt{poultry\_sterile}}~\cite{machuve2022poultry}: 4 classes (\texttt{cocci}, \texttt{healthy}, \texttt{ncd}, \texttt{salmo}), 8,153 sterile images, minority \texttt{ncd} (417 train), $\mathrm{IR}=3.79\times$, test $n=1{,}728$ ($n_{\mathrm{ncd}}=141$).
-\item \textbf{\texttt{appleleaf9}}~\cite{yang2022appleleaf9}: 9 classes, 13,999 sterile images (34 exact + 549 dHash duplicates removed), minority \texttt{grey\_spot} (234 train) vs.\ \texttt{scab} (3,769 train), $\mathrm{IR}=16.11\times$, test $n=2{,}100$ ($n_{\mathrm{grey\_spot}}=50$).
-\item \textbf{\texttt{plantvillage}}~\cite{mohanty2016using}: 38 classes, 43,441 sterile images (13 exact + 2 dHash duplicates removed), minority \texttt{potato\_healthy} (85 train) vs.\ \texttt{orange\_hlb} (3,084 train), $\mathrm{IR}=36.28\times$, test $n=6{,}517$ ($n_{\mathrm{potato\_healthy}}=18$).
-\end{itemize}
-We evaluate MobileNetV2 ($s=0.5$, 15 epochs fine-tuning on \texttt{poultry\_sterile}/\texttt{appleleaf9}; 8 epochs on \texttt{plantvillage}) and EfficientNet-B0 ($s=0.3$, same epoch budgets), plus MobileViT-S in Phase~1 calibration diagnostics. Metrics include Accuracy, Balanced Accuracy~\cite{brodersen2010balanced}, Macro-F1, G-Mean, MCC~\cite{chicco2020advantages}, Minority-Class Recall, and Worst-Class Recall ($n=3$ seeds: $\{42, 123, 2026\}$ for \texttt{poultry\_sterile} and \texttt{appleleaf9}; $n=1$ seed: $\{42\}$ for \texttt{plantvillage}). Edge profiling was conducted on a Raspberry Pi 5 (\texttt{aarch64}, \texttt{performance} CPU governor, ONNX Runtime 1.29.0, \texttt{CPUExecutionProvider}, 1 and 4 threads, 15 warmup + 100 timed runs at batch size 1).
 
-\section{Results}
-
-\subsection{Phase 1: Calibration and Pruning Diagnostic (\texttt{poultry\_sterile})}
-\Tabref{tab:phase1_calib} compares MinMax, Entropy, and Percentile (99.9\%) calibration across random (\texttt{rand}) and class-balanced (\texttt{bal}) 64-sample subsets. While MobileNetV2 is stable across calibrators, EfficientNet-B0 and MobileViT-S degrade sharply under MinMax and Entropy (we verified on EfficientNet-B0 in ONNX Runtime 1.32.0 that all 419 quantized scale initializers are identical between \texttt{CalibrationMethod.MinMax} and \texttt{CalibrationMethod.Entropy}): EfficientNet-B0 drops from 98.55\% to 91.09\% (\texttt{rand}) and 91.96\% (\texttt{bal}), while MobileViT-S drops from 98.03\% to 87.96\% (\texttt{rand}) and 82.35\% (\texttt{bal}) with $-18.44\text{\,pp}$ \texttt{ncd} recall. Percentile (99.9\%) restores both architectures near FP32, though \texttt{ncd} recall still trails FP32 by $-0.71$ to $-2.13\text{\,pp}$.
-
-\begin{table}[tb]
-\caption{Phase 1 PTQ calibration diagnostic on unpruned \texttt{poultry\_sterile} ($n=1{,}728$, 64 calib samples).}
-\label{tab:phase1_calib}
-\hbox to\hsize{\hfil
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lllcccc}\hline\hline
-Arch & Calibrator & Sampling & Size & Acc & M-F1 & NCD \\\hline
-MNV2 & FP32 & --- & --- & .9792 & .9757 & .9433 \\
-MNV2 & MinMax / Entropy & rand & 2.48\,MB & .9792 & .9771 & .9574 \\
-MNV2 & Percentile (99.9\%) & rand & 2.48\,MB & .9757 & .9712 & .9645 \\
-MNV2 & MinMax / Entropy & bal & 2.48\,MB & .9792 & .9772 & .9716 \\
-MNV2 & Percentile (99.9\%) & bal & 2.48\,MB & .9769 & .9722 & .9645 \\\hline
-EB0  & FP32 & --- & --- & .9855 & .9822 & .9574 \\
-EB0  & MinMax / Entropy & rand & 4.67\,MB & .9109 & .8896 & .9645 \\
-EB0  & Percentile (99.9\%) & rand & 4.67\,MB & .9815 & .9783 & .9504 \\
-EB0  & MinMax / Entropy & bal & 4.67\,MB & .9196 & .9075 & .9291 \\
-EB0  & Percentile (99.9\%) & bal & 4.67\,MB & .9803 & .9760 & .9433 \\\hline
-MViT & FP32 & --- & --- & .9803 & .9795 & .9645 \\
-MViT & MinMax / Entropy & rand & 5.55\,MB & .8796 & .8637 & .7801 \\
-MViT & Percentile (99.9\%) & rand & 5.55\,MB & .9769 & .9746 & .9433 \\
-MViT & MinMax / Entropy & bal & 5.55\,MB & .8235 & .8218 & .7872 \\
-MViT & Percentile (99.9\%) & bal & 5.55\,MB & .9751 & .9733 & .9574 \\\hline
-\end{tabular}\hfil}
-\end{table}
-
-Combining DepGraph pruning with default MinMax PTQ (\tabref{tab:phase1_prune}) exposes severe minority-class starvation: at $s=0.5$, $L_2$ pruning drops INT8 \texttt{ncd} recall to 53.19\% (MobileNetV2) and 4.96\% (EfficientNet-B0). Even Taylor pruning on EfficientNet-B0 ($s=0.3$) drops from 97.97\% FP32 accuracy (95.74\% \texttt{ncd} recall) to 89.70\% INT8 accuracy (72.34\% \texttt{ncd} recall).
+\subsubsection{Datasets}
+All datasets were deduplicated via an exact SHA-256 hash and a perceptual 64-bit dHash prior to stratified splitting ($224\times 224$ RGB, ImageNet normalization). We refer to these exact- and near-duplicate-filtered partitions as \emph{sterile} splits. \Tabref{tab:datasets} summarizes the three datasets. On AppleLeaf9, 34 exact and 549 dHash duplicates were removed; on PlantVillage, 13 exact and 2 dHash duplicates. The majority classes are scab (3,769 training images) in AppleLeaf9 and orange HLB (3,084 training images) in PlantVillage.
 
 \begin{table*}[tb]
-\caption{Phase 1 DepGraph pruning + default MinMax INT8 baseline on \texttt{poultry\_sterile} (15 fine-tune epochs, seed 42).}
-\label{tab:phase1_prune}
-\makebox[\textwidth][c]{%
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llccccc}\hline\hline
-Arch ($s$) & Method & Active Params & INT8 Size (MB) & FP32 Acc / NCD Rec & INT8 Acc & INT8 NCD Rec \\\hline
-MNV2 (0.3) & $L_1$ / $L_2$ / Taylor & 67.5 / 68.0 / 59.0\% & 1.80 / 1.82 / 1.65 & .9589/.8723, .9676/.9291, .9734/.9220 & .9554 / .9578 / .9693 & .8085 / .8865 / .8723 \\
-MNV2 (0.5) & $L_1$ / $L_2$ / Taylor & 27.8 / 32.0 / 32.2\% & 0.86 / 0.97 / 0.98 & .9109/.6667, .9288/.7660, .9450/.8298 & .9022 / .9080 / .9392 & .6454 / .5319 / .7589 \\\hline
-EB0 (0.3)  & $L_1$ / $L_2$ / Taylor & 54.5 / 66.5 / 61.3\% & 2.75 / 3.27 / 3.04 & .9346/.8085, .9057/.6525, .9797/.9574 & .6204 / .5341 / .8970 & .3617 / .8440 / .7234 \\
-EB0 (0.5)  & $L_1$ / $L_2$ / Taylor & 21.3 / 31.5 / 29.7\% & 1.29 / 1.75 / 1.66 & .9184/.8156, .8814/.4326, .9450/.8652 & .6858 / .4682 / .8889 & .6879 / .0496 / .6170 \\\hline
-\end{tabular}}
+\caption{Datasets after deduplication (``sterile'' splits).}
+\label{tab:datasets}
+\centering
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccccrr}\hline\hline
+Dataset & Classes & Images & IR & Minority class & Train / Test (minority) & Test $n$ (split) \\\hline
+Poultry-Sterile~\cite{machuve2022poultry} & 4 & 8,153 & $3.79\times$ & NCD & 417 / 141 & 1,728 (21.2\%) \\
+AppleLeaf9~\cite{yang2022appleleaf9} & 9 & 13,999 & $16.11\times$ & Grey spot & 234 / 50 & 2,100 (15.0\%) \\
+PlantVillage~\cite{mohanty2016using} & 38 & 43,441 & $36.28\times$ & Potato healthy & 85 / 18 & 6,517 (15.0\%) \\\hline
+\end{tabular}
 \end{table*}
 
-\subsection{Phase 2 \& 3: Multi-Dataset and Multi-Seed Evaluation}
-\Tabref{tab:phase3} summarizes pruned FP32 reference metrics alongside INT8 QDQ results across all three datasets under the unified \texttt{run\_fase3} protocol. Two findings emerge:
-\begin{enumerate}
-\item \textbf{\texttt{cw\_pct} prevents catastrophic PTQ collapse on pruned EfficientNet-B0:} On \texttt{plantvillage} ($n=1$ seed, 18 minority test samples), \texttt{taylor + minmax} collapses to 31.72\% accuracy and 0.00\% worst-class recall, whereas \texttt{taylor + cw\_pct} achieves \textbf{98.97\%} accuracy, \textbf{98.50\%} Macro-F1, and \textbf{87.29\%} worst-class recall (100.00\% minority recall on 18/18 samples, slightly above the 17/18 FP32 reference due to single-sample rounding). On \texttt{appleleaf9} ($n=3$), \texttt{taylor + cw\_pct} improves accuracy from 87.21\% to \textbf{94.60\%}, minority recall from 68.00\% to \textbf{86.00\%}, and worst-class recall from 33.87\% to \textbf{77.42\%}. On \texttt{poultry\_sterile} ($n=3$), it raises accuracy from 88.56\% to \textbf{96.84\%} and \texttt{ncd} recall from 62.17\% to \textbf{92.91\%}.
-\item \textbf{\texttt{minimax\_taylor} vs.\ \texttt{taylor} across $K$:} On 4-class \texttt{poultry\_sterile} MobileNetV2 ($s=0.5$), \texttt{minimax\_taylor + cw\_pct} achieves lower cross-seed variance in minority recall (84.87\% $\pm$ 1.08\% vs.\ 86.29\% $\pm$ 4.27\% for \texttt{taylor + cw\_pct}), while standard \texttt{taylor + cw\_pct} achieves higher mean Accuracy, Macro-F1, Balanced Accuracy, and Minority Recall across $K \in \{4, 9, 38\}$.
-\end{enumerate}
+\subsubsection{Models, Metrics, and Seeds}
+We evaluate MobileNetV2 (MNV2; channel pruning ratio $s=0.5$, leaving $\approx 32\%$ of the parameters active; 15 epochs of fine-tuning on Poultry-Sterile and AppleLeaf9, 8 epochs on PlantVillage) and EfficientNet-B0 (EB0; $s=0.3$, leaving $\approx 61\%$ of the parameters active; same epoch budgets), plus MobileViT-S in the calibration diagnostics of Section~\ref{sec:phase1}. Metrics include Accuracy, Balanced Accuracy~\cite{brodersen2010balanced}, Macro-F1, G-Mean, MCC~\cite{chicco2020advantages}, Minority-Class Recall, and Worst-Class Recall. We use $n=3$ seeds ($\{42, 123, 2026\}$) for Poultry-Sterile and AppleLeaf9, and $n=1$ seed ($\{42\}$) for PlantVillage.
+
+\subsubsection{Edge Profiling}
+Edge profiling was conducted on a Raspberry Pi 5 (64-bit ARM, performance CPU governor, ONNX Runtime 1.29.0, CPU execution provider, 1 and 4 threads, 15 warm-up and 100 timed runs at batch size 1).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Calibration and Pruning Diagnostic on Poultry-Sterile}
+\label{sec:phase1}
+\Tabref{tab:phase1_calib} compares MinMax and Percentile (99.9\%) calibration across random and class-balanced 64-sample subsets. In our setting MinMax is identical to Entropy: we verified on EfficientNet-B0 with ONNX Runtime 1.32.0 that all 419 quantized scale initializers coincide between the MinMax and Entropy calibration methods, so both are reported as a single MinMax baseline. While MobileNetV2 is stable across calibrators, EfficientNet-B0 and MobileViT-S degrade sharply under MinMax. EfficientNet-B0 drops from 98.55\% to 91.09\% accuracy (random sampling) and 91.96\% (balanced sampling), while MobileViT-S drops from 98.03\% to 87.96\% (random; $-18.44$\,pp NCD recall) and 82.35\% (balanced; $-17.73$\,pp NCD recall). Percentile calibration restores both architectures to near FP32 accuracy, although NCD recall still trails FP32 by 0.71 to 2.13\,pp.
+
+\begin{table}[tb]
+\caption{PTQ calibration diagnostic on unpruned Poultry-Sterile ($n=1{,}728$; 64 calibration samples; Acc, Macro-F1, and NCD recall in \%). $^{*}$MinMax and Entropy calibration produced identical scales in ONNX Runtime (see text).}
+\label{tab:phase1_calib}
+\centering
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lllcccc}\hline\hline
+Arch & Calibrator & Sampling & Size & Acc & M-F1 & NCD \\\hline
+MNV2 & FP32 & --- & --- & 97.92 & 97.57 & 94.33 \\
+MNV2 & MinMax$^{*}$ & Random & 2.48\,MB & 97.92 & 97.71 & 95.74 \\
+MNV2 & Pct (99.9\%) & Random & 2.48\,MB & 97.57 & 97.12 & 96.45 \\
+MNV2 & MinMax$^{*}$ & Balanced & 2.48\,MB & 97.92 & 97.72 & 97.16 \\
+MNV2 & Pct (99.9\%) & Balanced & 2.48\,MB & 97.69 & 97.22 & 96.45 \\\hline
+EB0  & FP32 & --- & --- & 98.55 & 98.22 & 95.74 \\
+EB0  & MinMax$^{*}$ & Random & 4.67\,MB & 91.09 & 88.96 & 96.45 \\
+EB0  & Pct (99.9\%) & Random & 4.67\,MB & 98.15 & 97.83 & 95.04 \\
+EB0  & MinMax$^{*}$ & Balanced & 4.67\,MB & 91.96 & 90.75 & 92.91 \\
+EB0  & Pct (99.9\%) & Balanced & 4.67\,MB & 98.03 & 97.60 & 94.33 \\\hline
+MViT & FP32 & --- & --- & 98.03 & 97.95 & 96.45 \\
+MViT & MinMax$^{*}$ & Random & 5.55\,MB & 87.96 & 86.37 & 78.01 \\
+MViT & Pct (99.9\%) & Random & 5.55\,MB & 97.69 & 97.46 & 94.33 \\
+MViT & MinMax$^{*}$ & Balanced & 5.55\,MB & 82.35 & 82.18 & 78.72 \\
+MViT & Pct (99.9\%) & Balanced & 5.55\,MB & 97.51 & 97.33 & 95.74 \\\hline
+\end{tabular}
+\end{table}
+
+Combining DepGraph pruning with default MinMax PTQ (\tabref{tab:phase1_prune}) exposes severe quantization degradation that harms both the overall accuracy of EfficientNet-B0 and the minority recall of heavily pruned models. At $s=0.5$, $L_2$ pruning drops the INT8 NCD recall to 53.19\% (MobileNetV2) and 4.96\% (EfficientNet-B0). Even Taylor pruning of EfficientNet-B0 ($s=0.3$) drops from 97.97\% FP32 accuracy (95.74\% NCD recall) to 89.70\% INT8 accuracy (72.34\% NCD recall).
 
 \begin{table*}[tb]
-\caption{Phase 3 multi-dataset, multi-seed FP32-pruned and INT8 QDQ evaluation (EB0: EfficientNet-B0 at $s=0.3$; MNV2: MobileNetV2 at $s=0.5$; $\gamma=1.0$).}
+\caption{DepGraph pruning followed by default MinMax INT8 quantization on Poultry-Sterile (15 fine-tuning epochs, seed 42). Accuracy and NCD recall in \%.}
+\label{tab:phase1_prune}
+\centering
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccc}\hline\hline
+Arch ($s$) & Method & Active Params & INT8 Size (MB) & FP32 Acc / NCD Rec & INT8 Acc & INT8 NCD Rec \\\hline
+MNV2 (0.3) & $L_1$ / $L_2$ / Taylor & 67.5 / 68.0 / 59.0\% & 1.80 / 1.82 / 1.65 & 95.89/87.23, 96.76/92.91, 97.34/92.20 & 95.54 / 95.78 / 96.93 & 80.85 / 88.65 / 87.23 \\
+MNV2 (0.5) & $L_1$ / $L_2$ / Taylor & 27.8 / 32.0 / 32.2\% & 0.86 / 0.97 / 0.98 & 91.09/66.67, 92.88/76.60, 94.50/82.98 & 90.22 / 90.80 / 93.92 & 64.54 / 53.19 / 75.89 \\\hline
+EB0 (0.3)  & $L_1$ / $L_2$ / Taylor & 54.5 / 66.5 / 61.3\% & 2.75 / 3.27 / 3.04 & 93.46/80.85, 90.57/65.25, 97.97/95.74 & 62.04 / 53.41 / 89.70 & 36.17 / 84.40 / 72.34 \\
+EB0 (0.5)  & $L_1$ / $L_2$ / Taylor & 21.3 / 31.5 / 29.7\% & 1.29 / 1.75 / 1.66 & 91.84/81.56, 88.14/43.26, 94.50/86.52 & 68.58 / 46.82 / 88.89 & 68.79 / 4.96 / 61.70 \\\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Multi-Dataset and Multi-Seed Evaluation}
+\Tabref{tab:phase3} summarizes the pruned FP32 reference metrics together with the INT8 QDQ results on all three datasets under a unified evaluation protocol.
+
+\subsubsection{Calibration and PTQ Collapse}
+Percentile-based calibration with CW-Pct prevents the global MinMax PTQ collapse of pruned EfficientNet-B0. On PlantVillage ($n=1$ seed, 18 minority test samples), Taylor + MinMax collapses (31.72\% accuracy, 0.00\% worst-class recall), whereas Taylor + CW-Pct achieves 98.97\% accuracy, 98.50\% Macro-F1, and 87.29\% worst-class recall (100.00\% minority recall on 18 of 18 samples, versus 17 of 18 in FP32). On AppleLeaf9 ($n=3$), Taylor + CW-Pct improves accuracy from 87.21\% to 94.60\%, minority recall from 68.00\% to 86.00\%, and worst-class recall from 33.87\% to 77.42\%. On Poultry-Sterile ($n=3$), it raises accuracy from 88.56\% to 96.84\% and NCD recall from 62.17\% to 92.91\%. Section~\ref{sec:ablation} isolates how much of this gain comes from percentile clipping and how much from class weighting.
+
+\subsubsection{Minimax-Taylor versus Taylor}
+On four-class Poultry-Sterile MobileNetV2 ($s=0.5$), Minimax-Taylor + CW-Pct shows a lower cross-seed SD in minority recall than Taylor + CW-Pct (84.87\% $\pm$ 1.08\% versus 86.29\% $\pm$ 4.27\% over $n=3$ seeds). Across $K \in \{4, 9, 38\}$, however, standard Taylor + CW-Pct achieves higher mean Accuracy, Macro-F1, Balanced Accuracy, and Minority Recall.
+
+\begin{table*}[tb]
+\caption{Multi-dataset, multi-seed evaluation of pruned models (\%; mean$\pm$SD over seeds; EB0: EfficientNet-B0, MNV2: MobileNetV2). The FP32 column gives the accuracy / minority recall / worst-class recall of the pruned FP32 model; the remaining columns are INT8 QDQ results ($\gamma=1.0$). G-Mean and MCC are reported in the released artifacts.}
 \label{tab:phase3}
-\makebox[\textwidth][c]{%
+\centering
+\scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllccccccc}\hline\hline
-Dataset (IR) & Arch ($s$) & Pruning + Calib (Seeds) & FP32 Acc / Min / Worst & INT8 Acc & Bal-Acc & Macro-F1 & G-Mean & Min Rec & Worst Rec \\\hline
-\texttt{poultry} (3.79$\times$) & EB0 (0.3) & \texttt{taylor + minmax} (3) & .9740 / .9409 / .9409 & 0.8856$\pm$.0112 & 0.8374$\pm$.0230 & 0.8567$\pm$.0167 & 0.8230$\pm$.0341 & 0.6217$\pm$.1223 & 0.6217$\pm$.1223 \\
-\texttt{poultry} (3.79$\times$) & EB0 (0.3) & \texttt{taylor + cw\_pct} (3) & .9740 / .9409 / .9409 & \textbf{0.9684$\pm$.0020} & \textbf{0.9610$\pm$.0049} & \textbf{0.9612$\pm$.0034} & \textbf{0.9607$\pm$.0051} & \textbf{0.9291$\pm$.0284} & \textbf{0.9291$\pm$.0284} \\
-\texttt{poultry} (3.79$\times$) & EB0 (0.3) & \texttt{minimax + minmax} (3) & .9649 / .8818 / .8818 & 0.7780$\pm$.0695 & 0.7540$\pm$.0607 & 0.7467$\pm$.0701 & 0.7361$\pm$.0777 & 0.6619$\pm$.0483 & 0.5711$\pm$.1738 \\
-\texttt{poultry} (3.79$\times$) & EB0 (0.3) & \texttt{minimax + cw\_pct} (3) & .9649 / .8818 / .8818 & 0.9549$\pm$.0038 & 0.9380$\pm$.0130 & 0.9423$\pm$.0089 & 0.9366$\pm$.0140 & 0.8629$\pm$.0578 & 0.8629$\pm$.0578 \\
-\texttt{poultry} (3.79$\times$) & MNV2 (0.5) & \texttt{taylor + minmax} (3) & .9606 / .8960 / .8960 & 0.9498$\pm$.0158 & 0.9260$\pm$.0309 & 0.9355$\pm$.0226 & 0.9230$\pm$.0343 & 0.8203$\pm$.0978 & 0.8203$\pm$.0978 \\
-\texttt{poultry} (3.79$\times$) & MNV2 (0.5) & \texttt{taylor + cw\_pct} (3) & .9606 / .8960 / .8960 & \textbf{0.9524$\pm$.0106} & \textbf{0.9358$\pm$.0163} & \textbf{0.9400$\pm$.0138} & \textbf{0.9347$\pm$.0170} & \textbf{0.8629$\pm$.0427} & \textbf{0.8629$\pm$.0427} \\
-\texttt{poultry} (3.79$\times$) & MNV2 (0.5) & \texttt{minimax + minmax} (3) & .9500 / .8629 / .8629 & 0.9419$\pm$.0074 & 0.9152$\pm$.0137 & 0.9247$\pm$.0088 & 0.9122$\pm$.0154 & 0.7943$\pm$.0431 & 0.7943$\pm$.0431 \\
-\texttt{poultry} (3.79$\times$) & MNV2 (0.5) & \texttt{minimax + cw\_pct} (3) & .9500 / .8629 / .8629 & 0.9394$\pm$.0098 & 0.9231$\pm$.0072 & 0.9236$\pm$.0085 & 0.9219$\pm$.0072 & 0.8487$\pm$.0108 & 0.8487$\pm$.0108 \\\hline
-\texttt{appleleaf9} (16.11$\times$) & EB0 (0.3) & \texttt{taylor + minmax} (3) & .9778 / .8867 / .8226 & 0.8721$\pm$.0323 & 0.7821$\pm$.0794 & 0.8081$\pm$.0594 & 0.7492$\pm$.0974 & 0.6800$\pm$.2117 & 0.3387$\pm$.1163 \\
-\texttt{appleleaf9} (16.11$\times$) & EB0 (0.3) & \texttt{taylor + cw\_pct} (3) & .9778 / .8867 / .8226 & \textbf{0.9460$\pm$.0091} & \textbf{0.9237$\pm$.0134} & \textbf{0.9191$\pm$.0110} & \textbf{0.9203$\pm$.0138} & \textbf{0.8600$\pm$.0529} & \textbf{0.7742$\pm$.0279} \\
-\texttt{appleleaf9} (16.11$\times$) & EB0 (0.3) & \texttt{minimax + minmax} (3) & .9721 / .8933 / .7903 & 0.7911$\pm$.0821 & 0.7101$\pm$.0701 & 0.7106$\pm$.0930 & 0.6505$\pm$.1043 & 0.5667$\pm$.0231 & 0.2151$\pm$.1464 \\
-\texttt{appleleaf9} (16.11$\times$) & EB0 (0.3) & \texttt{minimax + cw\_pct} (3) & .9721 / .8933 / .7903 & 0.9173$\pm$.0113 & 0.8951$\pm$.0024 & 0.8836$\pm$.0110 & 0.8882$\pm$.0049 & 0.8467$\pm$.0945 & 0.6847$\pm$.0481 \\
-\texttt{appleleaf9} (16.11$\times$) & MNV2 (0.5) & \texttt{taylor + minmax} (3) & .9594 / .8333 / .7849 & \textbf{0.9567$\pm$.0059} & \textbf{0.9236$\pm$.0125} & \textbf{0.9271$\pm$.0118} & \textbf{0.9205$\pm$.0125} & 0.8133$\pm$.0503 & \textbf{0.7641$\pm$.0088} \\
-\texttt{appleleaf9} (16.11$\times$) & MNV2 (0.5) & \texttt{taylor + cw\_pct} (3) & .9594 / .8333 / .7849 & 0.9389$\pm$.0052 & 0.9121$\pm$.0023 & 0.9060$\pm$.0015 & 0.9071$\pm$.0017 & \textbf{0.8867$\pm$.0757} & 0.6882$\pm$.0093 \\
-\texttt{appleleaf9} (16.11$\times$) & MNV2 (0.5) & \texttt{minimax + minmax} (3) & .9546 / .8467 / .7527 & 0.9511$\pm$.0036 & 0.9142$\pm$.0052 & 0.9154$\pm$.0012 & 0.9101$\pm$.0040 & 0.8333$\pm$.0833 & 0.7305$\pm$.0333 \\
-\texttt{appleleaf9} (16.11$\times$) & MNV2 (0.5) & \texttt{minimax + cw\_pct} (3) & .9546 / .8467 / .7527 & 0.9229$\pm$.0074 & 0.8974$\pm$.0130 & 0.8877$\pm$.0081 & 0.8911$\pm$.0143 & 0.8733$\pm$.0503 & 0.6613$\pm$.0323 \\\hline
-\texttt{plantvillage} (36.28$\times$) & EB0 (0.3) & \texttt{taylor + minmax} (1) & .9956 / .9444 / .9322 & 0.3172 & 0.2985 & 0.2933 & 0.0000 & 0.4444 & 0.0000 \\
-\texttt{plantvillage} (36.28$\times$) & EB0 (0.3) & \texttt{taylor + cw\_pct} (1) & .9956 / .9444 / .9322 & \textbf{0.9897} & \textbf{0.9869} & \textbf{0.9850} & \textbf{0.9866} & \textbf{1.0000} & \textbf{0.8729} \\
-\texttt{plantvillage} (36.28$\times$) & EB0 (0.3) & \texttt{minimax + minmax} (1) & .9954 / .9444 / .9444 & 0.5142 & 0.4249 & 0.4286 & 0.0000 & 0.0000 & 0.0000 \\
-\texttt{plantvillage} (36.28$\times$) & EB0 (0.3) & \texttt{minimax + cw\_pct} (1) & .9954 / .9444 / .9444 & 0.9865 & 0.9824 & 0.9799 & 0.9819 & \textbf{1.0000} & 0.8462 \\
-\texttt{plantvillage} (36.28$\times$) & MNV2 (0.5) & \texttt{taylor + minmax} (1) & .9876 / .7222 / .7222 & \textbf{0.9854} & \textbf{0.9755} & \textbf{0.9775} & \textbf{0.9741} & 0.7222 & 0.7222 \\
-\texttt{plantvillage} (36.28$\times$) & MNV2 (0.5) & \texttt{taylor + cw\_pct} (1) & .9876 / .7222 / .7222 & 0.9773 & 0.9651 & 0.9675 & 0.9639 & \textbf{0.7778} & \textbf{0.7778} \\
-\texttt{plantvillage} (36.28$\times$) & MNV2 (0.5) & \texttt{minimax + minmax} (1) & .9837 / .7778 / .7778 & 0.9811 & 0.9704 & 0.9721 & 0.9690 & 0.7222 & 0.7222 \\
-\texttt{plantvillage} (36.28$\times$) & MNV2 (0.5) & \texttt{minimax + cw\_pct} (1) & .9837 / .7778 / .7778 & 0.9771 & 0.9636 & 0.9663 & 0.9615 & 0.6667 & 0.6667 \\\hline
-\end{tabular}}
+\begin{tabular}{lcccccc}\hline\hline
+Pruning + Calib & FP32 (Acc / Min / Worst) & INT8 Acc & Bal-Acc & Macro-F1 & Min Rec & Worst Rec \\\hline
+\multicolumn{7}{l}{\emph{Poultry-Sterile ($\mathrm{IR}=3.79\times$), EfficientNet-B0 ($s=0.3$), $n=3$ seeds}} \\
+Taylor + MinMax & 97.40 / 94.09 / 94.09 & 88.56$\pm$1.12 & 83.74$\pm$2.30 & 85.67$\pm$1.67 & 62.17$\pm$12.23 & 62.17$\pm$12.23 \\
+Taylor + CW-Pct & 97.40 / 94.09 / 94.09 & 96.84$\pm$0.20 & 96.10$\pm$0.49 & 96.12$\pm$0.34 & 92.91$\pm$2.84 & 92.91$\pm$2.84 \\
+Minimax + MinMax & 96.49 / 88.18 / 88.18 & 77.80$\pm$6.95 & 75.40$\pm$6.07 & 74.67$\pm$7.01 & 66.19$\pm$4.83 & 57.11$\pm$17.38 \\
+Minimax + CW-Pct & 96.49 / 88.18 / 88.18 & 95.49$\pm$0.38 & 93.80$\pm$1.30 & 94.23$\pm$0.89 & 86.29$\pm$5.78 & 86.29$\pm$5.78 \\\hline
+\multicolumn{7}{l}{\emph{Poultry-Sterile ($\mathrm{IR}=3.79\times$), MobileNetV2 ($s=0.5$), $n=3$ seeds}} \\
+Taylor + MinMax & 96.06 / 89.60 / 89.60 & 94.98$\pm$1.58 & 92.60$\pm$3.09 & 93.55$\pm$2.26 & 82.03$\pm$9.78 & 82.03$\pm$9.78 \\
+Taylor + CW-Pct & 96.06 / 89.60 / 89.60 & 95.24$\pm$1.06 & 93.58$\pm$1.63 & 94.00$\pm$1.38 & 86.29$\pm$4.27 & 86.29$\pm$4.27 \\
+Minimax + MinMax & 95.00 / 86.29 / 86.29 & 94.19$\pm$0.74 & 91.52$\pm$1.37 & 92.47$\pm$0.88 & 79.43$\pm$4.31 & 79.43$\pm$4.31 \\
+Minimax + CW-Pct & 95.00 / 86.29 / 86.29 & 93.94$\pm$0.98 & 92.31$\pm$0.72 & 92.36$\pm$0.85 & 84.87$\pm$1.08 & 84.87$\pm$1.08 \\\hline
+\multicolumn{7}{l}{\emph{AppleLeaf9 ($\mathrm{IR}=16.11\times$), EfficientNet-B0 ($s=0.3$), $n=3$ seeds}} \\
+Taylor + MinMax & 97.78 / 88.67 / 82.26 & 87.21$\pm$3.23 & 78.21$\pm$7.94 & 80.81$\pm$5.94 & 68.00$\pm$21.17 & 33.87$\pm$11.63 \\
+Taylor + CW-Pct & 97.78 / 88.67 / 82.26 & 94.60$\pm$0.91 & 92.37$\pm$1.34 & 91.91$\pm$1.10 & 86.00$\pm$5.29 & 77.42$\pm$2.79 \\
+Minimax + MinMax & 97.21 / 89.33 / 79.03 & 79.11$\pm$8.21 & 71.01$\pm$7.01 & 71.06$\pm$9.30 & 56.67$\pm$2.31 & 21.51$\pm$14.64 \\
+Minimax + CW-Pct & 97.21 / 89.33 / 79.03 & 91.73$\pm$1.13 & 89.51$\pm$0.24 & 88.36$\pm$1.10 & 84.67$\pm$9.45 & 68.47$\pm$4.81 \\\hline
+\multicolumn{7}{l}{\emph{AppleLeaf9 ($\mathrm{IR}=16.11\times$), MobileNetV2 ($s=0.5$), $n=3$ seeds}} \\
+Taylor + MinMax & 95.94 / 83.33 / 78.49 & 95.67$\pm$0.59 & 92.36$\pm$1.25 & 92.71$\pm$1.18 & 81.33$\pm$5.03 & 76.41$\pm$0.88 \\
+Taylor + CW-Pct & 95.94 / 83.33 / 78.49 & 93.89$\pm$0.52 & 91.21$\pm$0.23 & 90.60$\pm$0.15 & 88.67$\pm$7.57 & 68.82$\pm$0.93 \\
+Minimax + MinMax & 95.46 / 84.67 / 75.27 & 95.11$\pm$0.36 & 91.42$\pm$0.52 & 91.54$\pm$0.12 & 83.33$\pm$8.33 & 73.05$\pm$3.33 \\
+Minimax + CW-Pct & 95.46 / 84.67 / 75.27 & 92.29$\pm$0.74 & 89.74$\pm$1.30 & 88.77$\pm$0.81 & 87.33$\pm$5.03 & 66.13$\pm$3.23 \\\hline
+\multicolumn{7}{l}{\emph{PlantVillage ($\mathrm{IR}=36.28\times$), EfficientNet-B0 ($s=0.3$), $n=1$ seed}} \\
+Taylor + MinMax & 99.56 / 94.44 / 93.22 & 31.72 & 29.85 & 29.33 & 44.44 & 0.00 \\
+Taylor + CW-Pct & 99.56 / 94.44 / 93.22 & 98.97 & 98.69 & 98.50 & 100.00 & 87.29 \\
+Minimax + MinMax & 99.54 / 94.44 / 94.44 & 51.42 & 42.49 & 42.86 & 0.00 & 0.00 \\
+Minimax + CW-Pct & 99.54 / 94.44 / 94.44 & 98.65 & 98.24 & 97.99 & 100.00 & 84.62 \\\hline
+\multicolumn{7}{l}{\emph{PlantVillage ($\mathrm{IR}=36.28\times$), MobileNetV2 ($s=0.5$), $n=1$ seed}} \\
+Taylor + MinMax & 98.76 / 72.22 / 72.22 & 98.54 & 97.55 & 97.75 & 72.22 & 72.22 \\
+Taylor + CW-Pct & 98.76 / 72.22 / 72.22 & 97.73 & 96.51 & 96.75 & 77.78 & 77.78 \\
+Minimax + MinMax & 98.37 / 77.78 / 77.78 & 98.11 & 97.04 & 97.21 & 72.22 & 72.22 \\
+Minimax + CW-Pct & 98.37 / 77.78 / 77.78 & 97.71 & 96.36 & 96.63 & 66.67 & 66.67 \\\hline
+\end{tabular}
 \end{table*}
 
 \subsection{Calibration Component Ablation}
-To isolate the effects of 99.9\% percentile clipping, class-balanced sampling, inverse-frequency weighting, and minority-tail protection, \tabref{tab:calib_ablate} compares five variants on identical \texttt{taylor}-pruned models across all three datasets: (i) \texttt{percentile\_plain} (global 99.9\% percentile on 128 random samples), (ii) \texttt{percentile\_balanced} (global 99.9\% percentile on a class-balanced subset: 16/class on \texttt{poultry}/\texttt{appleleaf9}, 3/class=114 on \texttt{plantvillage}), (iii) \texttt{tail\_guard\_only} (global percentile + Eq.~(3) guard), (iv) \texttt{cw\_no\_guard} (inverse-frequency weighted percentiles without guard), and (v) \texttt{cw\_pct} (full Eq.~(2)--(3)). Three conclusions emerge: (1) 99.9\% percentile clipping alone drives most of the MinMax-to-INT8 recovery across all datasets (e.g., recovering \texttt{plantvillage} EB0 from 31.72\% to 98.91\%--98.96\%); (2) on 9-class \texttt{appleleaf9}, \texttt{cw\_pct} improves EB0 by +1.63\,pp Accuracy, +2.00\,pp Macro-F1, and +3.68\,pp Worst-Class Recall over \texttt{percentile\_plain}, and +1.19\,pp Accuracy / +0.69\,pp Macro-F1 over \texttt{percentile\_balanced}, while on \texttt{plantvillage} MNV2 \texttt{cw\_pct}/\texttt{cw\_no\_guard} raise minority/worst recall from 66.67\% (plain) and 72.22\% (balanced) to 77.78\%; and (3) comparing \texttt{cw\_no\_guard} with \texttt{cw\_pct} and \texttt{tail\_guard\_only} with \texttt{percentile\_plain} shows that the minority-tail guard (Eq.~(3)) is not consistently beneficial across datasets.
+\label{sec:ablation}
+To isolate the effects of 99.9\% percentile clipping, class-balanced sampling, inverse-frequency weighting, and minority-tail protection, \tabref{tab:calib_ablate} compares five variants on identical Taylor-pruned models across all three datasets: (i)~\plainpct, a global 99.9\% percentile on 128 random samples; (ii)~\balpct, a global 99.9\% percentile on a class-balanced subset (16 images per class on Poultry-Sterile and AppleLeaf9, 3 per class, i.e., 114 images, on PlantVillage); (iii)~\guardonly, a global percentile combined with the guard of Eq.~(\ref{eq:guard}); (iv)~\cwnoguard, inverse-frequency weighted percentiles without the guard; and (v)~\cwpct, the full method of Eqs.~(\ref{eq:weight}) and~(\ref{eq:guard}).
+
+Three conclusions emerge. First, 99.9\% percentile clipping alone drives nearly all of the recovery from MinMax collapse on all datasets. For example, it recovers PlantVillage EB0 from 31.72\% to 98.91--98.96\% accuracy, and \plainpct beats \cwpct on every metric on Poultry-Sterile EB0, including minority recall (94.80\% versus 92.91\%). Second, class weighting yields modest, dataset-dependent gains. On nine-class AppleLeaf9, \cwpct improves EB0 by 1.63\,pp Accuracy, 2.00\,pp Macro-F1, and 3.68\,pp Worst-Class Recall over \plainpct (and by 1.19\,pp Accuracy and 0.69\,pp Macro-F1 over \balpct). On PlantVillage MNV2, \cwpct and \cwnoguard raise minority and worst-class recall from 66.67\% (\plainpct) and 72.22\% (\balpct) to 77.78\%, which corresponds to a difference of one to two of the 18 minority test images. Third, comparing \cwnoguard with \cwpct, and \guardonly with \plainpct, shows that the frequency-based minority-tail guard of Eq.~(\ref{eq:guard}) is not consistently beneficial across datasets.
 
 \begin{table*}[tb]
-\caption{Calibration component ablation on \texttt{taylor}-pruned models across all three datasets ($n=3$ seeds on \texttt{poultry\_sterile} and \texttt{appleleaf9}; $n=1$ seed on \texttt{plantvillage}).}
+\caption{Calibration component ablation on Taylor-pruned models (\%; $n=3$ seeds on Poultry-Sterile and AppleLeaf9, $n=1$ seed on PlantVillage).}
 \label{tab:calib_ablate}
 \makebox[\textwidth][c]{%
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llccccc}\hline\hline
 Dataset & Arch ($s$) / Variant & Acc & Bal-Acc & Macro-F1 & Minority Rec & Worst-Class Rec \\\hline
-\texttt{poultry} & EB0 (0.3) \texttt{percentile\_plain} & 0.9705$\pm$.0046 & 0.9662$\pm$.0050 & 0.9642$\pm$.0044 & 0.9480$\pm$.0148 & 0.9479$\pm$.0146 \\
-\texttt{poultry} & EB0 (0.3) \texttt{percentile\_balanced} & \textbf{0.9716$\pm$.0010} & \textbf{0.9685$\pm$.0019} & \textbf{0.9657$\pm$.0010} & \textbf{0.9551$\pm$.0082} & \textbf{0.9550$\pm$.0080} \\
-\texttt{poultry} & EB0 (0.3) \texttt{tail\_guard\_only} & 0.9684$\pm$.0022 & 0.9640$\pm$.0043 & 0.9619$\pm$.0020 & 0.9456$\pm$.0164 & 0.9449$\pm$.0151 \\
-\texttt{poultry} & EB0 (0.3) \texttt{cw\_no\_guard} & 0.9689$\pm$.0030 & 0.9628$\pm$.0042 & 0.9634$\pm$.0037 & 0.9362$\pm$.0188 & 0.9362$\pm$.0188 \\
-\texttt{poultry} & EB0 (0.3) \texttt{cw\_pct} (full) & 0.9684$\pm$.0020 & 0.9610$\pm$.0049 & 0.9612$\pm$.0034 & 0.9291$\pm$.0284 & 0.9291$\pm$.0284 \\\hline
-\texttt{poultry} & MNV2 (0.5) \texttt{percentile\_plain} & \textbf{0.9533$\pm$.0126} & 0.9354$\pm$.0213 & 0.9405$\pm$.0181 & 0.8558$\pm$.0611 & 0.8558$\pm$.0611 \\
-\texttt{poultry} & MNV2 (0.5) \texttt{percentile\_balanced} & 0.9529$\pm$.0096 & 0.9351$\pm$.0170 & 0.9401$\pm$.0137 & 0.8558$\pm$.0498 & 0.8558$\pm$.0498 \\
-\texttt{poultry} & MNV2 (0.5) \texttt{tail\_guard\_only} & 0.9531$\pm$.0107 & \textbf{0.9361$\pm$.0199} & \textbf{0.9407$\pm$.0155} & 0.8605$\pm$.0603 & 0.8605$\pm$.0603 \\
-\texttt{poultry} & MNV2 (0.5) \texttt{cw\_no\_guard} & 0.9524$\pm$.0123 & 0.9354$\pm$.0205 & 0.9395$\pm$.0168 & 0.8605$\pm$.0573 & 0.8605$\pm$.0573 \\
-\texttt{poultry} & MNV2 (0.5) \texttt{cw\_pct} (full) & 0.9524$\pm$.0106 & 0.9358$\pm$.0163 & 0.9400$\pm$.0138 & \textbf{0.8629$\pm$.0427} & \textbf{0.8629$\pm$.0427} \\\hline
-\texttt{appleleaf9} & EB0 (0.3) \texttt{percentile\_plain} & 0.9297$\pm$.0098 & 0.9124$\pm$.0034 & 0.8991$\pm$.0062 & 0.8600$\pm$.0400 & 0.7374$\pm$.0257 \\
-\texttt{appleleaf9} & EB0 (0.3) \texttt{percentile\_balanced} & 0.9341$\pm$.0181 & 0.9145$\pm$.0137 & 0.9122$\pm$.0085 & 0.8533$\pm$.0306 & \textbf{0.7744$\pm$.0385} \\
-\texttt{appleleaf9} & EB0 (0.3) \texttt{tail\_guard\_only} & 0.9317$\pm$.0070 & 0.9092$\pm$.0032 & 0.9026$\pm$.0059 & \textbf{0.8867$\pm$.0115} & 0.7043$\pm$.0406 \\
-\texttt{appleleaf9} & EB0 (0.3) \texttt{cw\_no\_guard} & 0.9398$\pm$.0075 & 0.9182$\pm$.0079 & 0.9138$\pm$.0066 & 0.8667$\pm$.0416 & 0.7611$\pm$.0369 \\
-\texttt{appleleaf9} & EB0 (0.3) \texttt{cw\_pct} (full) & \textbf{0.9460$\pm$.0091} & \textbf{0.9237$\pm$.0134} & \textbf{0.9191$\pm$.0110} & 0.8600$\pm$.0529 & 0.7742$\pm$.0279 \\\hline
-\texttt{appleleaf9} & MNV2 (0.5) \texttt{percentile\_plain} & 0.9283$\pm$.0078 & 0.9048$\pm$.0090 & 0.8965$\pm$.0074 & 0.8800$\pm$.0400 & 0.6828$\pm$.0093 \\
-\texttt{appleleaf9} & MNV2 (0.5) \texttt{percentile\_balanced} & 0.9371$\pm$.0041 & 0.9104$\pm$.0055 & 0.9040$\pm$.0025 & 0.8733$\pm$.0462 & 0.6828$\pm$.0093 \\
-\texttt{appleleaf9} & MNV2 (0.5) \texttt{tail\_guard\_only} & 0.9351$\pm$.0067 & 0.9082$\pm$.0078 & 0.9028$\pm$.0058 & 0.8733$\pm$.0643 & 0.6828$\pm$.0186 \\
-\texttt{appleleaf9} & MNV2 (0.5) \texttt{cw\_no\_guard} & 0.9384$\pm$.0055 & \textbf{0.9127$\pm$.0067} & \textbf{0.9065$\pm$.0042} & 0.8800$\pm$.0529 & \textbf{0.6882$\pm$.0093} \\
-\texttt{appleleaf9} & MNV2 (0.5) \texttt{cw\_pct} (full) & \textbf{0.9389$\pm$.0052} & 0.9121$\pm$.0023 & 0.9060$\pm$.0015 & \textbf{0.8867$\pm$.0757} & \textbf{0.6882$\pm$.0093} \\\hline
-\texttt{plantvillage} & EB0 (0.3) \texttt{percentile\_plain} & 0.9891 & 0.9860 & 0.9836 & \textbf{1.0000} & 0.9068 \\
-\texttt{plantvillage} & EB0 (0.3) \texttt{percentile\_balanced} & 0.9896 & 0.9867 & \textbf{0.9853} & \textbf{1.0000} & \textbf{0.9112} \\
-\texttt{plantvillage} & EB0 (0.3) \texttt{tail\_guard\_only} & \textbf{0.9897} & 0.9866 & 0.9843 & \textbf{1.0000} & 0.8876 \\
-\texttt{plantvillage} & EB0 (0.3) \texttt{cw\_no\_guard} & 0.9843 & 0.9805 & 0.9790 & \textbf{1.0000} & 0.8983 \\
-\texttt{plantvillage} & EB0 (0.3) \texttt{cw\_pct} (full) & \textbf{0.9897} & \textbf{0.9869} & 0.9850 & \textbf{1.0000} & 0.8729 \\\hline
-\texttt{plantvillage} & MNV2 (0.5) \texttt{percentile\_plain} & \textbf{0.9820} & \textbf{0.9687} & \textbf{0.9720} & 0.6667 & 0.6667 \\
-\texttt{plantvillage} & MNV2 (0.5) \texttt{percentile\_balanced} & 0.9814 & 0.9685 & 0.9718 & 0.7222 & 0.7222 \\
-\texttt{plantvillage} & MNV2 (0.5) \texttt{tail\_guard\_only} & 0.9807 & 0.9681 & 0.9713 & 0.7222 & 0.7222 \\
-\texttt{plantvillage} & MNV2 (0.5) \texttt{cw\_no\_guard} & 0.9797 & 0.9685 & 0.9707 & \textbf{0.7778} & \textbf{0.7778} \\
-\texttt{plantvillage} & MNV2 (0.5) \texttt{cw\_pct} (full) & 0.9773 & 0.9651 & 0.9675 & \textbf{0.7778} & \textbf{0.7778} \\\hline
+Poultry & EB0 (0.3) Plain-Pct & 97.05$\pm$0.46 & 96.62$\pm$0.50 & 96.42$\pm$0.44 & 94.80$\pm$1.48 & 94.79$\pm$1.46 \\
+Poultry & EB0 (0.3) Balanced-Pct & 97.16$\pm$0.10 & 96.85$\pm$0.19 & 96.57$\pm$0.10 & 95.51$\pm$0.82 & 95.50$\pm$0.80 \\
+Poultry & EB0 (0.3) Guard-Only & 96.84$\pm$0.22 & 96.40$\pm$0.43 & 96.19$\pm$0.20 & 94.56$\pm$1.64 & 94.49$\pm$1.51 \\
+Poultry & EB0 (0.3) CW-NoGuard & 96.89$\pm$0.30 & 96.28$\pm$0.42 & 96.34$\pm$0.37 & 93.62$\pm$1.88 & 93.62$\pm$1.88 \\
+Poultry & EB0 (0.3) CW-Pct (full) & 96.84$\pm$0.20 & 96.10$\pm$0.49 & 96.12$\pm$0.34 & 92.91$\pm$2.84 & 92.91$\pm$2.84 \\\hline
+Poultry & MNV2 (0.5) Plain-Pct & 95.33$\pm$1.26 & 93.54$\pm$2.13 & 94.05$\pm$1.81 & 85.58$\pm$6.11 & 85.58$\pm$6.11 \\
+Poultry & MNV2 (0.5) Balanced-Pct & 95.29$\pm$0.96 & 93.51$\pm$1.70 & 94.01$\pm$1.37 & 85.58$\pm$4.98 & 85.58$\pm$4.98 \\
+Poultry & MNV2 (0.5) Guard-Only & 95.31$\pm$1.07 & 93.61$\pm$1.99 & 94.07$\pm$1.55 & 86.05$\pm$6.03 & 86.05$\pm$6.03 \\
+Poultry & MNV2 (0.5) CW-NoGuard & 95.24$\pm$1.23 & 93.54$\pm$2.05 & 93.95$\pm$1.68 & 86.05$\pm$5.73 & 86.05$\pm$5.73 \\
+Poultry & MNV2 (0.5) CW-Pct (full) & 95.24$\pm$1.06 & 93.58$\pm$1.63 & 94.00$\pm$1.38 & 86.29$\pm$4.27 & 86.29$\pm$4.27 \\\hline
+AppleLeaf9 & EB0 (0.3) Plain-Pct & 92.97$\pm$0.98 & 91.24$\pm$0.34 & 89.91$\pm$0.62 & 86.00$\pm$4.00 & 73.74$\pm$2.57 \\
+AppleLeaf9 & EB0 (0.3) Balanced-Pct & 93.41$\pm$1.81 & 91.45$\pm$1.37 & 91.22$\pm$0.85 & 85.33$\pm$3.06 & 77.44$\pm$3.85 \\
+AppleLeaf9 & EB0 (0.3) Guard-Only & 93.17$\pm$0.70 & 90.92$\pm$0.32 & 90.26$\pm$0.59 & 88.67$\pm$1.15 & 70.43$\pm$4.06 \\
+AppleLeaf9 & EB0 (0.3) CW-NoGuard & 93.98$\pm$0.75 & 91.82$\pm$0.79 & 91.38$\pm$0.66 & 86.67$\pm$4.16 & 76.11$\pm$3.69 \\
+AppleLeaf9 & EB0 (0.3) CW-Pct (full) & 94.60$\pm$0.91 & 92.37$\pm$1.34 & 91.91$\pm$1.10 & 86.00$\pm$5.29 & 77.42$\pm$2.79 \\\hline
+AppleLeaf9 & MNV2 (0.5) Plain-Pct & 92.83$\pm$0.78 & 90.48$\pm$0.90 & 89.65$\pm$0.74 & 88.00$\pm$4.00 & 68.28$\pm$0.93 \\
+AppleLeaf9 & MNV2 (0.5) Balanced-Pct & 93.71$\pm$0.41 & 91.04$\pm$0.55 & 90.40$\pm$0.25 & 87.33$\pm$4.62 & 68.28$\pm$0.93 \\
+AppleLeaf9 & MNV2 (0.5) Guard-Only & 93.51$\pm$0.67 & 90.82$\pm$0.78 & 90.28$\pm$0.58 & 87.33$\pm$6.43 & 68.28$\pm$1.86 \\
+AppleLeaf9 & MNV2 (0.5) CW-NoGuard & 93.84$\pm$0.55 & 91.27$\pm$0.67 & 90.65$\pm$0.42 & 88.00$\pm$5.29 & 68.82$\pm$0.93 \\
+AppleLeaf9 & MNV2 (0.5) CW-Pct (full) & 93.89$\pm$0.52 & 91.21$\pm$0.23 & 90.60$\pm$0.15 & 88.67$\pm$7.57 & 68.82$\pm$0.93 \\\hline
+PlantVillage & EB0 (0.3) Plain-Pct & 98.91 & 98.60 & 98.36 & 100.00 & 90.68 \\
+PlantVillage & EB0 (0.3) Balanced-Pct & 98.96 & 98.67 & 98.53 & 100.00 & 91.12 \\
+PlantVillage & EB0 (0.3) Guard-Only & 98.97 & 98.66 & 98.43 & 100.00 & 88.76 \\
+PlantVillage & EB0 (0.3) CW-NoGuard & 98.43 & 98.05 & 97.90 & 100.00 & 89.83 \\
+PlantVillage & EB0 (0.3) CW-Pct (full) & 98.97 & 98.69 & 98.50 & 100.00 & 87.29 \\\hline
+PlantVillage & MNV2 (0.5) Plain-Pct & 98.20 & 96.87 & 97.20 & 66.67 & 66.67 \\
+PlantVillage & MNV2 (0.5) Balanced-Pct & 98.14 & 96.85 & 97.18 & 72.22 & 72.22 \\
+PlantVillage & MNV2 (0.5) Guard-Only & 98.07 & 96.81 & 97.13 & 72.22 & 72.22 \\
+PlantVillage & MNV2 (0.5) CW-NoGuard & 97.97 & 96.85 & 97.07 & 77.78 & 77.78 \\
+PlantVillage & MNV2 (0.5) CW-Pct (full) & 97.73 & 96.51 & 96.75 & 77.78 & 77.78 \\\hline
 \end{tabular}}
 \end{table*}
 
-\subsection{Phase 4: Raspberry Pi 5 Edge Profiling}
-\Tabref{tab:rpi5} separates pruning and quantization speedups on Raspberry Pi 5 (\texttt{aarch64}, \texttt{performance} governor). Every QDQ INT8 model achieves 100\% integer operator fusion (52 \texttt{QLinearConv} nodes for MobileNetV2 and 81 for EfficientNet-B0, with zero fallback FP32 \texttt{Conv} nodes). On \texttt{poultry\_sterile}, pruning alone speeds up 4-thread MobileNetV2 ($s=0.5$, \texttt{minimax}) from 19.86\,ms to 7.49\,ms (2.65$\times$), and INT8 quantization further reduces latency to \textbf{4.63\,ms (215.95\,FPS)}, yielding a combined \textbf{4.29$\times$} speedup and $9.5\times$ size reduction (8.48\,MB $\to$ 0.89\,MB). For EfficientNet-B0 ($s=0.3$, \texttt{taylor + cw\_pct}), pruning speeds up 4-thread latency from 41.28\,ms to 27.17\,ms (1.52$\times$), and INT8 reduces it further to \textbf{17.71\,ms (56.47\,FPS)} on \texttt{poultry\_sterile} and \textbf{16.52\,ms (60.54\,FPS)} on \texttt{appleleaf9} (2.33--2.50$\times$ combined speedup). As shown in \figref{fig:pareto} and \figref{fig:cm} (seed~42, where \texttt{appleleaf9} EB0 minority recall rises from 76.00\% to 88.00\%), \texttt{cw\_pct} establishes a clear latency--recall Pareto frontier.
+\subsection{Raspberry Pi 5 Edge Profiling}
+\Tabref{tab:rpi5} separates the pruning and quantization speedups on the Raspberry Pi 5. In every QDQ INT8 model, all convolution nodes are converted to quantized integer operators (52 for MobileNetV2 and 81 for EfficientNet-B0), and no FP32 convolution node remains. On Poultry-Sterile, pruning alone speeds up 4-thread MobileNetV2 ($s=0.5$, Minimax-Taylor) from 19.86\,ms to 7.49\,ms ($2.65\times$), and INT8 quantization further reduces the latency to 4.63\,ms (215.95\,FPS), yielding a combined $4.29\times$ speedup and a $9.5\times$ size reduction (8.48\,MB to 0.89\,MB). For EfficientNet-B0 ($s=0.3$, Taylor + CW-Pct), pruning reduces the 4-thread FP32 latency from 41.28\,ms to 27.17\,ms ($1.52\times$), and INT8 quantization reduces it further to 17.71\,ms (56.47\,FPS) on Poultry-Sterile and 16.52\,ms (60.54\,FPS) on AppleLeaf9 ($2.33$--$2.50\times$ combined speedup). Pruning adds a speedup of about 13\% over the unpruned INT8 model (20.36\,ms).
+
+\figref{fig:pareto} shows the latency--recall trade-off of the pruned INT8 models once percentile-based calibration stabilizes INT8 accuracy; calibration choice itself does not alter inference latency. \figref{fig:cm} shows, for seed 42, that CW-Pct raises the minority recall of AppleLeaf9 EB0 from 76.00\% to 88.00\% and the recall of the worst class, alternaria leaf spot, from 0.37 to 0.74.
 
 \begin{table*}[tb]
-\caption{Phase 4 Raspberry Pi 5 ONNX Runtime 1.29.0 profiling (\texttt{aarch64}, \texttt{performance} governor, 1T vs.\ 4T, separating FP32 pruned and INT8 pruned stages).}
+\caption{Raspberry Pi 5 profiling with ONNX Runtime 1.29.0 (performance governor, 1 and 4 threads), separating the FP32-pruned and INT8-pruned stages.}
 \label{tab:rpi5}
 \makebox[\textwidth][c]{%
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcccccc}\hline\hline
-Dataset & Model Variant & Size (MB) & \texttt{QLinearConv} / \texttt{Conv} & 1T (ms) & 4T (ms) & FPS (4T) & Speedup \\\hline
+Dataset & Model Variant & Size (MB) & INT8 / FP32 Conv & 1T (ms) & 4T (ms) & FPS (4T) & Speedup \\\hline
 Base & MNV2 FP32 (unpruned) & 8.48 & 0 / 7 & 32.97 & 19.86 & 50.36 & 1.00$\times$ \\
 Base & EB0 FP32 (unpruned) & 15.30 & 0 / 56 & 69.49 & 41.28 & 24.23 & 1.00$\times$ \\
-Base & EB0 INT8 (\texttt{cw\_pct}, unpruned) & 4.67 & 81 / 0 & 27.35 & 20.36 & 49.12 & 2.03$\times$ \\\hline
-\texttt{poultry} & MNV2 $s=0.5$ \texttt{taylor} FP32 (pruned) & 2.78 & 0 / 7 & 12.92 & 7.62 & 131.22 & 2.61$\times$ \\
-\texttt{poultry} & MNV2 $s=0.5$ \texttt{taylor + cw\_pct} INT8 & 0.93 & 52 / 0 & 9.62 & 5.46 & 183.27 & 3.64$\times$ \\
-\texttt{poultry} & MNV2 $s=0.5$ \texttt{minimax} FP32 (pruned) & 2.63 & 0 / 7 & 12.13 & 7.49 & 133.61 & 2.65$\times$ \\
-\texttt{poultry} & MNV2 $s=0.5$ \texttt{minimax + cw\_pct} INT8 & 0.89 & 52 / 0 & 8.73 & 4.63 & 215.95 & 4.29$\times$ \\
-\texttt{poultry} & EB0 $s=0.3$ \texttt{taylor} FP32 (pruned) & 9.40 & 0 / 56 & 46.79 & 27.17 & 36.81 & 1.52$\times$ \\
-\texttt{poultry} & EB0 $s=0.3$ \texttt{taylor + cw\_pct} INT8 & 3.06 & 81 / 0 & 23.38 & 17.71 & 56.47 & 2.33$\times$ \\\hline
-\texttt{appleleaf9} & MNV2 $s=0.5$ \texttt{taylor} FP32 (pruned) & 2.76 & 0 / 7 & 12.88 & 8.44 & 118.50 & 2.35$\times$ \\
-\texttt{appleleaf9} & MNV2 $s=0.5$ \texttt{taylor + cw\_pct} INT8 & 0.92 & 52 / 0 & 9.46 & 6.27 & 159.38 & 3.16$\times$ \\
-\texttt{appleleaf9} & MNV2 $s=0.5$ \texttt{minimax + cw\_pct} INT8 & 0.89 & 52 / 0 & 8.79 & 4.94 & 202.53 & 4.02$\times$ \\
-\texttt{appleleaf9} & EB0 $s=0.3$ \texttt{taylor} FP32 (pruned) & 9.47 & 0 / 56 & 46.80 & 26.45 & 37.81 & 1.56$\times$ \\
-\texttt{appleleaf9} & EB0 $s=0.3$ \texttt{taylor + cw\_pct} INT8 & 3.07 & 81 / 0 & 23.05 & 16.52 & 60.54 & 2.50$\times$ \\
-\texttt{appleleaf9} & EB0 $s=0.3$ \texttt{minimax + cw\_pct} INT8 & 3.08 & 81 / 0 & 21.95 & 15.86 & 63.06 & 2.60$\times$ \\\hline
+Base & EB0 INT8 (CW-Pct, unpruned) & 4.67 & 81 / 0 & 27.35 & 20.36 & 49.12 & 2.03$\times$ \\\hline
+Poultry-Sterile & MNV2 $s=0.5$ Taylor FP32 (pruned) & 2.78 & 0 / 7 & 12.92 & 7.62 & 131.22 & 2.61$\times$ \\
+Poultry-Sterile & MNV2 $s=0.5$ Taylor + CW-Pct INT8 & 0.93 & 52 / 0 & 9.62 & 5.46 & 183.27 & 3.64$\times$ \\
+Poultry-Sterile & MNV2 $s=0.5$ Minimax FP32 (pruned) & 2.63 & 0 / 7 & 12.13 & 7.49 & 133.61 & 2.65$\times$ \\
+Poultry-Sterile & MNV2 $s=0.5$ Minimax + CW-Pct INT8 & 0.89 & 52 / 0 & 8.73 & 4.63 & 215.95 & 4.29$\times$ \\
+Poultry-Sterile & EB0 $s=0.3$ Taylor FP32 (pruned) & 9.40 & 0 / 56 & 46.79 & 27.17 & 36.81 & 1.52$\times$ \\
+Poultry-Sterile & EB0 $s=0.3$ Taylor + CW-Pct INT8 & 3.06 & 81 / 0 & 23.38 & 17.71 & 56.47 & 2.33$\times$ \\\hline
+AppleLeaf9 & MNV2 $s=0.5$ Taylor FP32 (pruned) & 2.76 & 0 / 7 & 12.88 & 8.44 & 118.50 & 2.35$\times$ \\
+AppleLeaf9 & MNV2 $s=0.5$ Taylor + CW-Pct INT8 & 0.92 & 52 / 0 & 9.46 & 6.27 & 159.38 & 3.16$\times$ \\
+AppleLeaf9 & MNV2 $s=0.5$ Minimax + CW-Pct INT8 & 0.89 & 52 / 0 & 8.79 & 4.94 & 202.53 & 4.02$\times$ \\
+AppleLeaf9 & EB0 $s=0.3$ Taylor FP32 (pruned) & 9.47 & 0 / 56 & 46.80 & 26.45 & 37.81 & 1.56$\times$ \\
+AppleLeaf9 & EB0 $s=0.3$ Taylor + CW-Pct INT8 & 3.07 & 81 / 0 & 23.05 & 16.52 & 60.54 & 2.50$\times$ \\
+AppleLeaf9 & EB0 $s=0.3$ Minimax + CW-Pct INT8 & 3.08 & 81 / 0 & 21.95 & 15.86 & 63.06 & 2.60$\times$ \\\hline
 \end{tabular}}
 \end{table*}
 
 \begin{figure}[tb]
 \centerline{\includegraphics[width=\columnwidth]{figures/fase4_pareto_rpi5.png}}
-\caption{Pareto frontier of Raspberry Pi 5 4-thread latency (ms) versus minority-class recall (\%) and Macro-F1 (\%) for INT8 pruned models (seed~42).}
+\caption{Latency--recall trade-off on Raspberry Pi 5 (4-thread latency vs.\ minority-class recall and Macro-F1 for INT8 pruned models, seed~42).}
 \label{fig:pareto}
 \end{figure}
 
 \begin{figure*}[tb]
 \centerline{\includegraphics[width=0.92\textwidth]{figures/cm_appleleaf9_eb0_s30.png}}
-\caption{Normalized confusion matrices for INT8 EfficientNet-B0 ($s=0.3$, seed~42) on \texttt{appleleaf9}: \texttt{taylor + minmax} (left, MinRec 76.00\%) versus \texttt{taylor + cw\_pct} (right, MinRec 88.00\%).}
+\caption{Normalized confusion matrices for INT8 EfficientNet-B0 ($s=0.3$, seed~42) on AppleLeaf9: Taylor + MinMax (left, MinRec 76.00\%) versus Taylor + CW-Pct (right, MinRec 88.00\%).}
 \label{fig:cm}
 \end{figure*}
 
+
 \subsection{Discussion and Limitations}
-Four limitations bound our findings. First, unweighted $\max_k$ saliency (\texttt{minimax\_taylor}) reduces cross-seed minority-recall variance on 4-class \texttt{poultry\_sterile} MobileNetV2 ($s=0.5$, 84.87\% $\pm$ 1.08\% vs.\ 86.29\% $\pm$ 4.27\% for \texttt{taylor}), but generally trails standard \texttt{taylor} pruning across $K \in \{4, 9, 38\}$ because hard-max aggregation over per-class gradients is sensitive to single-class noise. Second, on MobileNetV2 under high-imbalance multi-class settings, \texttt{cw\_pct} trades Macro-F1 and worst-class recall for targeted minority recall relative to \texttt{minmax}: on \texttt{appleleaf9}, Macro-F1 drops by 2.11\,pp (\texttt{taylor}) and 2.77\,pp (\texttt{minimax}) and worst-class recall drops from 76.41\% to 68.82\% (\texttt{taylor}) and 73.05\% to 66.13\% (\texttt{minimax}), while minority recall increases by +7.34\,pp (\texttt{taylor}) and +4.00\,pp (\texttt{minimax}); on \texttt{plantvillage} MNV2 ($n=1$ seed, 18 minority test samples), \texttt{taylor + cw\_pct} improves minority recall by one image (72.22\% $\to$ 77.78\%) while \texttt{minimax + cw\_pct} drops to 66.67\%. Third, minority test counts are small ($n_{\mathrm{grey\_spot}}=50$, $n_{\mathrm{potato\_healthy}}=18$, $n_{\mathrm{ncd}}=141$), and multi-seed runs vary compression/fine-tuning seeds from a single shared FP32 base checkpoint, so $\pm\mathrm{SD}$ reflects compression variance rather than base-training variance. Fourth, \texttt{plantvillage} was evaluated on a single seed ($n=1$) and Raspberry Pi 5 profiling focused on the two CNN architectures (\texttt{MobileNetV2} and \texttt{EfficientNet-B0}).
+
+\subsubsection{Minimax-Taylor Pruning}
+Minimax-Taylor pruning reduces the cross-seed SD of minority recall on four-class Poultry-Sterile MobileNetV2 ($s=0.5$; 84.87\% $\pm$ 1.08\% versus 86.29\% $\pm$ 4.27\% for Taylor over $n=3$ seeds), but this difference is not statistically conclusive. Across $K \in \{4, 9, 38\}$ it generally trails standard Taylor pruning, possibly because the hard maximum over per-class gradients is sensitive to noise from a single class. Note that the Minimax-Taylor rows for $K=9$ and $K=38$ in \tabref{tab:phase3} were produced with an earlier variant of the method (BatchNorm in training mode, 128 random images), before the frozen-BatchNorm, class-balanced loader described in Section~\ref{sec:pruning} was applied to $K=4$.
+
+\subsubsection{Calibration Trade-offs on MobileNetV2}
+On MobileNetV2 under high imbalance, CW-Pct trades Macro-F1 and worst-class recall for minority recall relative to MinMax. On AppleLeaf9, Macro-F1 drops by 2.11\,pp (Taylor) and 2.77\,pp (Minimax-Taylor), and worst-class recall drops from 76.41\% to 68.82\% (Taylor) and from 73.05\% to 66.13\% (Minimax-Taylor), while minority recall increases by 7.34\,pp and 4.00\,pp, respectively. On PlantVillage MNV2 ($n=1$ seed, 18 minority test samples), Taylor + CW-Pct improves minority recall by one image (72.22\% to 77.78\%), whereas Minimax-Taylor + CW-Pct drops to 66.67\%.
+
+\subsubsection{Statistical Power}
+Statistical power is constrained by the small minority test counts ($n_{\mathrm{grey\ spot}}=50$, $n_{\mathrm{potato\ healthy}}=18$, $n_{\mathrm{NCD}}=141$). The 95\% Wilson confidence intervals of the minority recall are [87.4\%, 96.1\%] for Poultry-Sterile EB0 with \cwpct (versus [90.1\%, 97.6\%] with \plainpct), [73.8\%, 93.1\%] for AppleLeaf9 EB0 (both \cwpct and \plainpct), and [54.8\%, 91.0\%] versus [43.8\%, 83.7\%] for PlantVillage MNV2 with \cwpct versus \plainpct. Differences of 2--4\,pp therefore fall within overlapping intervals. Moreover, the multi-seed runs vary the compression and fine-tuning seeds from a single shared FP32 base checkpoint, so the reported SD reflects compression variance rather than base-training variance.
+
+\subsubsection{Scope and Validity}
+PlantVillage was evaluated with a single seed ($n=1$), and the Raspberry Pi 5 profiling covers only the two CNN architectures. Our exact and 64-bit dHash deduplication does not eliminate near-correlated images (e.g., the same leaf or fecal sample photographed from different angles), which may inflate the baseline FP32 accuracies under stratified splitting. Finally, ONNX Runtime Entropy calibration produced scale initializers identical to MinMax in our check, and broader PTQ baselines (e.g., MSE calibration, percentile threshold sweeps, $\gamma$ ablations, and sensitivity-based rather than frequency-based guards) remain for future work.
 
 \section{Conclusion}
-We demonstrated that standard MinMax INT8 PTQ following structured pruning causes severe minority- and worst-class recall collapse on imbalanced agricultural datasets, particularly for SiLU-based EfficientNet-B0. Class-Weighted Percentile Calibration (\texttt{cw\_pct}) prevents this collapse across \texttt{poultry\_sterile}, \texttt{appleleaf9}, and \texttt{plantvillage} without QAT retraining, while outperforming both plain and balanced percentile calibration on 9-class \texttt{appleleaf9} EfficientNet-B0. Combined with DepGraph pruning, INT8 models achieve 56--216\,FPS real-time inference and 5--9.5$\times$ size reduction on Raspberry Pi 5. The reproducible codebase, experiment logs, and compressed model artifacts are publicly archived at \texttt{https://doi.org/10.5281/zenodo.24849000}.
+\label{sec:conclusion}
+We demonstrated that standard MinMax INT8 PTQ following structured pruning causes a global activation-outlier collapse on SiLU-based EfficientNet-B0, and that 99.9\% percentile clipping drives nearly all of the recovery on Poultry-Sterile, AppleLeaf9, and PlantVillage without QAT retraining. Class-weighted percentile calibration (CW-Pct) adds modest, dataset-dependent improvements (notably 1.63\,pp Accuracy and 2.00\,pp Macro-F1 on nine-class AppleLeaf9 EfficientNet-B0), while Minimax-Taylor pruning generally trails standard Taylor pruning. Combined with DepGraph pruning, the INT8 models achieve 56--216\,FPS and a $5$--$9.5\times$ size reduction on a Raspberry Pi 5, with all convolution nodes converted to integer operators. The reproducible codebase, experiment logs, and compressed model artifacts are archived at [anonymized for blind review].
+% Camera-ready: https://doi.org/10.5281/zenodo.24849000
 
 \bibliographystyle{ipsjunsrt-e}
 \bibliography{references}
 
-\begin{biography}
-\profile{[Author Name Placeholder]}{[Author biography placeholder for camera-ready submission.]}
-\end{biography}
+% Camera-ready only (omitted for blind review):
+% \begin{biography}
+% \profile{[Author Name]}{[Author biography]}
+% \end{biography}
 
 \end{document}

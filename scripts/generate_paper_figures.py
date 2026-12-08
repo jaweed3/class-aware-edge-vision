@@ -116,7 +116,7 @@ def plot_cm_comparison(json_path: str, title: str, out_png: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
     for ax, r, sub in [
         (axes[0], base_row, f"Baseline: Taylor + MinMax\n(MinRec={base_row['int8']['minority_recall']:.2%}, BalAcc={base_row['int8'].get('balanced_accuracy', 0):.2%})"),
-        (axes[1], ours_row, f"Ours: Taylor + CW-MSE\n(MinRec={ours_row['int8']['minority_recall']:.2%}, BalAcc={ours_row['int8'].get('balanced_accuracy', 0):.2%})"),
+        (axes[1], ours_row, f"Taylor + cw_pct\n(MinRec={ours_row['int8']['minority_recall']:.2%}, BalAcc={ours_row['int8'].get('balanced_accuracy', 0):.2%})"),
     ]:
         cm = np.array(r["int8"]["confusion_matrix"], dtype=np.float64)
         cm_norm = cm / np.maximum(cm.sum(axis=1, keepdims=True), 1.0)

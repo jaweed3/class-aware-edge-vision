@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.10.25)  5 DEC 2026 06:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.6)  9 DEC 2026 05:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -192,6 +192,9 @@ LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
+(/usr/share/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
 (/usr/share/texmf-dist/tex/latex/txfonts/txfonts.sty
 Package: txfonts 2008/01/22 v3.2.1
 LaTeX Font Info:    Redeclaring symbol font `operators' on input line 21.
@@ -285,8 +288,8 @@ LaTeX Info: Redefining \not on input line 1043.
 (/usr/share/texmf-dist/tex/latex/txfonts/ot1txtt.fd
 File: ot1txtt.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    Trying to load font information for OT1+txr on input line 1
-5.
+LaTeX Font Info:    Trying to load font information for OT1+txr on input line 3
+0.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/ot1txr.fd
 File: ot1txr.fd 2000/12/15 v3.1
@@ -297,44 +300,44 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/txmi/m/it on input line 15.
+LaTeX Font Info:    Checking defaults for OML/txmi/m/it on input line 30.
 LaTeX Font Info:    Trying to load font information for OML+txmi on input line 
-15.
+30.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/omltxmi.fd
 File: omltxmi.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OMS/txsy/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/txsy/m/n on input line 30.
 LaTeX Font Info:    Trying to load font information for OMS+txsy on input line 
-15.
+30.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/omstxsy.fd
 File: omstxsy.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 15.
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for OMX/txex/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/txex/m/n on input line 30.
 LaTeX Font Info:    Trying to load font information for OMX+txex on input line 
-15.
+30.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/omxtxex.fd
 File: omxtxex.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    ... okay on input line 15.
-LaTeX Font Info:    Checking defaults for U/txexa/m/n on input line 15.
-LaTeX Font Info:    Trying to load font information for U+txexa on input line 1
-5.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/txexa/m/n on input line 30.
+LaTeX Font Info:    Trying to load font information for U+txexa on input line 3
+0.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/utxexa.fd
 File: utxexa.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    ... okay on input line 30.
 
 (/usr/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -393,66 +396,70 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 LaTeX Font Info:    Font shape `OT1/txr/b/it' in size <8.5373> not available
-(Font)              Font shape `OT1/txr/bx/it' tried instead on input line 23.
+(Font)              Font shape `OT1/txr/bx/it' tried instead on input line 38.
 LaTeX Font Info:    Trying to load font information for OT1+txss on input line 
-23.
+38.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/ot1txss.fd
 File: ot1txss.fd 2000/12/15 v3.1
 )
 LaTeX Font Info:    Font shape `OT1/txss/b/it' in size <8.5373> not available
-(Font)              Font shape `OT1/txss/b/sl' tried instead on input line 23.
+(Font)              Font shape `OT1/txss/b/sl' tried instead on input line 38.
 LaTeX Font Info:    Font shape `OT1/txss/b/sl' will be
-(Font)              scaled to size 8.1104pt on input line 23.
-LaTeX Font Info:    Calculating math sizes for size <8.5373> on input line 24.
-LaTeX Font Info:    Trying to load font information for U+txsya on input line 2
-4.
+(Font)              scaled to size 8.1104pt on input line 38.
+LaTeX Font Info:    Calculating math sizes for size <8.5373> on input line 39.
+LaTeX Font Info:    Trying to load font information for U+txsya on input line 3
+9.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/utxsya.fd
 File: utxsya.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    Trying to load font information for U+txsyb on input line 2
-4.
+LaTeX Font Info:    Trying to load font information for U+txsyb on input line 3
+9.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/utxsyb.fd
 File: utxsyb.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    Trying to load font information for U+txmia on input line 2
-4.
+LaTeX Font Info:    Trying to load font information for U+txmia on input line 3
+9.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/utxmia.fd
 File: utxmia.fd 2000/12/15 v3.1
 )
-LaTeX Font Info:    Trying to load font information for U+txsyc on input line 2
-4.
+LaTeX Font Info:    Trying to load font information for U+txsyc on input line 3
+9.
 
 (/usr/share/texmf-dist/tex/latex/txfonts/utxsyc.fd
 File: utxsyc.fd 2000/12/15 v3.1
 )
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <12.80594> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 31.
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 46.
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <19.92035> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 31.
-LaTeX Font Info:    Calculating math sizes for size <9.25> on input line 31.
-LaTeX Font Info:    Calculating math sizes for size <12.56738> on input line 31
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 46.
+LaTeX Font Info:    Calculating math sizes for size <9.25> on input line 46.
+LaTeX Font Info:    Calculating math sizes for size <12.56738> on input line 46
 .
 LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
-(Font)              scaled to size 7.02292pt on input line 31.
-LaTeX Font Info:    Calculating math sizes for size <7.82585> on input line 31.
+(Font)              scaled to size 7.02292pt on input line 46.
+LaTeX Font Info:    Calculating math sizes for size <7.82585> on input line 46.
 
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <11.82813> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 33.
-LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.25> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 40.
-LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
-(Font)              scaled to size 8.78625pt on input line 45.
-LaTeX Font Info:    Font shape `OT1/txss/b/n' will be
-(Font)              scaled to size 8.78625pt on input line 45.
-LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
-(Font)              scaled to size 7.43452pt on input line 45.
-LaTeX Font Info:    Trying to load font information for TS1+txr on input line 4
-5.
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 48.
 
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+[]\OT1/txr/m/n/9.25 However, stan-dard com-pres-sion is not al-ways class-
+ []
+
+LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.25> not available
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 60.
+LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
+(Font)              scaled to size 8.78625pt on input line 65.
+LaTeX Font Info:    Font shape `OT1/txss/b/n' will be
+(Font)              scaled to size 8.78625pt on input line 65.
+LaTeX Font Info:    Font shape `OT1/txss/m/n' will be
+(Font)              scaled to size 7.43452pt on input line 65.
+LaTeX Font Info:    Trying to load font information for TS1+txr on input line 6
+5.
 (/usr/share/texmf-dist/tex/latex/txfonts/ts1txr.fd
 File: ts1txr.fd 2000/12/15 v3.1
 ) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/f
@@ -460,91 +467,57 @@ onts/enc/dvips/base/8r.enc}
 
 
 ]
-[2]
-Underfull \hbox (badness 10000) in paragraph at lines 86--86
-[]\OT1/txr/bx/n/9.25 Phase 1: Cal-i-bra-tion and Prun-ing Di-ag-nos-tic
- []
-
 LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <7.82584> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 90.
-LaTeX Font Info:    Calculating math sizes for size <7.82584> on input line 90.
+(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 107.
+LaTeX Font Info:    Calculating math sizes for size <7.82584> on input line 111
+.
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 90--90
-[][] \OT1/txr/m/n/7.82584 Phase 1 PTQ cal-i-bra-tion di-ag-nos-tic on un-pruned
-
- []
-
-
-Underfull \hbox (badness 5119) in paragraph at lines 131--132
-\OT1/txr/m/n/9.25 (with pruned FP32 ref-er-ence met-rics for seed 42: on
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 134--135
-[]\OT1/txtt/b/n/9.25 minimax[]taylor \OT1/txr/bx/n/9.25 vs. \OT1/txtt/b/n/9.25 
-taylor \OT1/txr/bx/n/9.25 across $\OML/txmi/m/it/9.25 K$\OT1/txr/bx/n/9.25 : \O
-T1/txr/m/n/9.25 On 4-
- []
-
-
-Underfull \hbox (badness 7685) in paragraph at lines 134--135
-\OT1/txr/m/n/9.25 class \OT1/txtt/m/n/9.25 poultry[]sterile \OT1/txr/m/n/9.25 M
-o-bileNetV2 ($\OML/txmi/m/it/9.25 s \OT1/txr/m/n/9.25 = 0\OML/txmi/m/it/9.25 :\
-OT1/txr/m/n/9.25 5$),
- []
-
-
-Underfull \hbox (badness 6284) in paragraph at lines 134--135
-\OT1/txtt/m/n/9.25 minimax[]taylor + cw[]pct \OT1/txr/m/n/9.25 achieves the hig
-h-est mi-
- []
-
-<figures/fase4_pareto_rpi5.png, id=23, 831.105pt x 332.442pt>
+[2]
+LaTeX Font Info:    Calculating math sizes for size <7.11441> on input line 137
+.
+ [3]
+<figures/fase4_pareto_rpi5.png, id=24, 831.105pt x 332.442pt>
 File: figures/fase4_pareto_rpi5.png Graphic file (type png)
 <use figures/fase4_pareto_rpi5.png>
-Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 225.
+Package pdftex.def Info: figures/fase4_pareto_rpi5.png  used on input line 300.
 
 (pdftex.def)             Requested size: 240.1189pt x 96.04555pt.
-<figures/cm_appleleaf9_eb0_s30.png, id=25, 794.97pt x 325.215pt>
+<figures/cm_appleleaf9_eb0_s30.png, id=26, 794.97pt x 325.215pt>
 File: figures/cm_appleleaf9_eb0_s30.png Graphic file (type png)
 <use figures/cm_appleleaf9_eb0_s30.png>
 Package pdftex.def Info: figures/cm_appleleaf9_eb0_s30.png  used on input line 
-231.
+306.
 (pdftex.def)             Requested size: 462.75908pt x 189.31459pt.
-[3] (./main.bbl [4 <./figures/fase4_pareto_rpi5.png>])
-LaTeX Font Info:    Font shape `OT1/txr/b/n' in size <9.24873> not available
-(Font)              Font shape `OT1/txr/bx/n' tried instead on input line 246.
- [5] [6 <./figures/cm_appleleaf9_eb0_s30.png>] (./main.aux)
+ [4 <./figures/fase4_pareto_rpi5.png>] [5] (./main.bbl) [6 <./figures/cm_applel
+eaf9_eb0_s30.png>] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 4936 strings out of 469515
- 71630 string characters out of 5470806
- 522402 words of memory out of 5000000
- 33452 multiletter control sequences out of 15000+600000
- 719907 words of font info for 261 fonts, out of 8000000 for 9000
- 14 hyphenation exceptions out of 8191
- 59i,10n,67p,2157b,412s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 5019 strings out of 468984
+ 73054 string characters out of 5460093
+ 518046 words of memory out of 5000000
+ 33688 multiletter control sequences out of 15000+600000
+ 729124 words of font info for 290 fonts, out of 8000000 for 9000
+ 264 hyphenation exceptions out of 8191
+ 59i,10n,67p,1363b,291s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/txfonts/rtcxr.pfb></usr/share/texmf
 -dist/fonts/type1/public/txfonts/rtxb.pfb></usr/share/texmf-dist/fonts/type1/pu
 blic/txfonts/rtxi.pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/rtxmi.p
 fb></usr/share/texmf-dist/fonts/type1/public/txfonts/rtxr.pfb></usr/share/texmf
 -dist/fonts/type1/public/txfonts/rtxsc.pfb></usr/share/texmf-dist/fonts/type1/p
-ublic/txfonts/txbtt.pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/txex.
-pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/txsy.pfb></usr/share/texm
-f-dist/fonts/type1/public/txfonts/txtt.pfb></usr/share/texmf-dist/fonts/type1/u
-rw/helvetic/uhvb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.p
-fb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texmf
--dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/t
-imes/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (6 pages, 514332 bytes).
+ublic/txfonts/txex.pfb></usr/share/texmf-dist/fonts/type1/public/txfonts/txsy.p
+fb></usr/share/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texmf
+-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texmf-dist/fonts/type1/ur
+w/helvetic/uhvr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><
+/usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/f
+onts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (6 pages, 501178 bytes).
 PDF statistics:
- 109 PDF objects out of 1000 (max. 8388607)
- 64 compressed objects within 1 object stream
+ 99 PDF objects out of 1000 (max. 8388607)
+ 58 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
