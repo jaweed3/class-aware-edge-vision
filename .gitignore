@@ -8,3 +8,8 @@ results/*.pth
 .DS_Store
 **/*.onnx
 **/*.pth
+paper/*.aux
+paper/*.log
+paper/*.blg
+paper/*.out
+paper/*.dvi

@@ -32,8 +32,8 @@
 \title{Structured Pruning and Percentile INT8 Calibration\\
 for Imbalanced Agricultural Edge Vision}
 
-\affiliate{AFF}{[Anonymized for Blind Review]}
-\author{[Anonymized for Blind Review]}{AFF}[]
+\affiliate{UNIDA}{Department of Informatics Engineering, Faculty of Science and Technology, Universitas Darussalam Gontor, Ponorogo 63471, Indonesia}
+\author{Fatih Jawwad Al Mumtaz}{UNIDA}[fatihalmumtaz76@student.cs.unida.gontor.ac.id]
 
 \begin{abstract}
 Deploying vision models on edge devices for agricultural diagnostics requires structured channel pruning and static INT8 post-training quantization (PTQ). We empirically evaluate DepGraph pruning (Taylor and worst-class Minimax-Taylor) combined with INT8 PTQ on three deduplicated, imbalanced agricultural datasets (Poultry-Sterile, AppleLeaf9, and PlantVillage; imbalance ratios $3.79\times$--$36.28\times$). Standard MinMax calibration collapses pruned EfficientNet-B0, reducing PlantVillage accuracy to 31.72\% (single seed) with 0.00\% worst-class recall. A five-variant calibration ablation shows that 99.9\% percentile clipping alone accounts for nearly all of the recovery (98.91\% accuracy on PlantVillage and 97.05\% on Poultry-Sterile). Adding inverse-frequency class weighting and a minority-tail guard yields only modest, dataset-dependent gains: on AppleLeaf9 EfficientNet-B0 it improves Macro-F1 by 2.00\,pp over plain percentile clipping, within cross-seed noise, while it trails plain and balanced percentile clipping on Poultry-Sterile. Minimax-Taylor pruning generally trails standard Taylor pruning. On a Raspberry Pi 5, pruned INT8 MobileNetV2 (0.89--0.93\,MB) reaches 159--216\,FPS and pruned INT8 EfficientNet-B0 (3.06--3.08\,MB) reaches 56--63\,FPS.
@@ -325,8 +325,7 @@ PlantVillage was evaluated with a single seed ($n=1$), and the Raspberry Pi 5 pr
 
 \section{Conclusion}
 \label{sec:conclusion}
-We demonstrated that standard MinMax INT8 PTQ following structured pruning causes a global activation-outlier collapse on SiLU-based EfficientNet-B0, and that 99.9\% percentile clipping drives nearly all of the recovery on Poultry-Sterile, AppleLeaf9, and PlantVillage without QAT retraining. Class-weighted percentile calibration (CW-Pct) adds modest, dataset-dependent improvements (notably 1.63\,pp Accuracy and 2.00\,pp Macro-F1 on nine-class AppleLeaf9 EfficientNet-B0), while Minimax-Taylor pruning generally trails standard Taylor pruning. Combined with DepGraph pruning, the INT8 models achieve 56--216\,FPS and a $5$--$9.5\times$ size reduction on a Raspberry Pi 5, with all convolution nodes converted to integer operators. The reproducible codebase, experiment logs, and compressed model artifacts are archived at [anonymized for blind review].
-% Camera-ready: https://doi.org/10.5281/zenodo.24849000
+We demonstrated that standard MinMax INT8 PTQ following structured pruning causes a global activation-outlier collapse on SiLU-based EfficientNet-B0, and that 99.9\% percentile clipping drives nearly all of the recovery on Poultry-Sterile, AppleLeaf9, and PlantVillage without QAT retraining. Class-weighted percentile calibration (CW-Pct) adds modest, dataset-dependent improvements (notably 1.63\,pp Accuracy and 2.00\,pp Macro-F1 on nine-class AppleLeaf9 EfficientNet-B0), while Minimax-Taylor pruning generally trails standard Taylor pruning. Combined with DepGraph pruning, the INT8 models achieve 56--216\,FPS and a $5$--$9.5\times$ size reduction on a Raspberry Pi 5, with all convolution nodes converted to integer operators. The reproducible codebase, experiment logs, and compressed model artifacts are archived at \texttt{https://doi.org/10.5281/zenodo.24849000}.
 
 \bibliographystyle{ipsjunsrt-e}
 \bibliography{references}

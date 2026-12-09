@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-title: "Class-Aware Structured Pruning and Post-Training Quantization for Imbalanced Agricultural Edge Vision"
+title: "Structured Pruning and Percentile INT8 Calibration for Imbalanced Agricultural Edge Vision"
 message: "If you use this software or experimental artifacts, please cite this repository."
 type: software
-version: "v1.0.1"
+version: "v1.0.2"
 date-released: "2026-12-09"
 repository-code: "https://github.com/jaweed3/class-aware-edge-vision"
 url: "https://doi.org/10.5281/zenodo.24849000"
@@ -11,9 +11,6 @@ license: "MIT"
 authors:
   - family-names: "Al Mumtaz"
     given-names: "Fatih Jawwad"
-    affiliation: "Universitas Darussalam Gontor"
-  - family-names: "Affifudin"
-    given-names: "Farrel Ghozy"
     affiliation: "Universitas Darussalam Gontor"
 keywords:
   - model compression

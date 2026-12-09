@@ -3,18 +3,18 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24849000.svg)](https://doi.org/10.5281/zenodo.24849000)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
-**Class-Aware Compression Pipeline (Pruning + Calibration) for Imbalanced Agricultural Edge Vision**
+**Structured Pruning and Percentile INT8 Calibration for Imbalanced Agricultural Edge Vision**
 
 ## Overview
-Standard model compression pipelines (structured channel pruning + post-training INT8 quantization) optimize average accuracy and disproportionally degrade **minority-class recall** (e.g., rare/fatal crop and poultry diseases such as Newcastle Disease).
+Standard model compression pipelines (structured channel pruning + static INT8 post-training quantization) optimize average accuracy and can suffer severe activation-outlier collapse or minority-recall degradation on imbalanced agricultural datasets.
 
-This repository implements a clean, end-to-end class-aware compression framework:
-1. **Phase 1 — Diagnostic Benchmark:** Evaluate modern PTQ calibration (`MinMax`, `Entropy/KL`, `Percentile 99.9%`) and DepGraph structured pruning (`L1`, `L2`, `Taylor`) on CNNs (`MobileNetV2`, `EfficientNet-B0`) and Hybrid ViT (`MobileViT-S`).
-2. **Phase 2 — Class-Aware Methods:**
-   - **Minimax / Worst-Class Taylor Saliency Pruning:** $I_{\mathrm{minimax}}(w) = \max_k |w \cdot \nabla_w \mathcal{L}_k|$
-   - **Class-Weighted Percentile Calibration (`cw_pct`):** Inverse-frequency weighted 99.9th-percentile range blending with minority-tail protection (logged as `cw_mse` in early raw artifacts).
-3. **Phase 3 — Multi-Dataset & Multi-Seed Ablation** (`poultry_sterile`, `appleleaf9`, `plantvillage`)
-4. **Phase 4 — Raspberry Pi 5 ONNX Runtime Profiling**
+This repository provides a reproducible evaluation pipeline:
+1. **Phase 1 — Diagnostic Benchmark:** Evaluate static INT8 PTQ calibration (`MinMax`, `Entropy`, `Percentile 99.9%`) and DepGraph structured pruning (`L1`, `L2`, `Taylor`) on CNNs (`MobileNetV2`, `EfficientNet-B0`) and a hybrid ViT (`MobileViT-S`).
+2. **Phase 2 — Class-Aware Pruning & Calibration Variants:**
+   - **Minimax-Taylor Saliency Pruning:** $I_{\mathrm{minimax}}(w) = \max_k |w \cdot \nabla_w \mathcal{L}_k|$
+   - **Class-Weighted Percentile Calibration (`cw_pct`):** Inverse-frequency weighted 99.9th-percentile range blending with minority-tail protection (with five-variant component ablation isolating percentile clipping, balanced sampling, weighting, and tail guard).
+3. **Phase 3 — Multi-Dataset & Multi-Seed Evaluation:** Deduplicated ("sterile") splits across `Poultry-Sterile` ($K=4$), `AppleLeaf9` ($K=9$), and `PlantVillage` ($K=38$).
+4. **Phase 4 — Raspberry Pi 5 Profiling:** End-to-end `aarch64` ONNX Runtime 1.29.0 latency and `QLinearConv` fusion verification.
 
 ## Experiment Tracking
 - **MLflow:** `sqlite:///mlflow.db` (`mlflow ui --backend-store-uri sqlite:///mlflow.db`)
